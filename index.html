@@ -99,20 +99,20 @@
           </div>
 
           <!-- Filters Desktop -->
-          <div class="hidden md:flex bg-slate-800 p-1 rounded-lg border border-slate-700" role="group" aria-label="Filtros">
-            <button type="button" data-filter="all" class="filter-btn bg-white text-slate-900 px-3 py-1.5 rounded text-xs font-bold transition shadow">TODAS</button>
-            <button type="button" data-filter="open" class="filter-btn text-slate-400 px-3 py-1.5 rounded text-xs font-bold transition hover:text-white">OPENS</button>
-            <button type="button" data-filter="final" class="filter-btn text-slate-400 px-3 py-1.5 rounded text-xs font-bold transition hover:text-white">FINALES</button>
+          <div class="hidden md:flex bg-slate-800 p-1 rounded-lg border border-slate-700 gap-1" role="group" aria-label="Filtros">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded text-xs font-bold transition">TODAS</button>
+            <button type="button" data-filter="open" class="filter-btn px-3 py-1.5 rounded text-xs font-bold transition">OPENS</button>
+            <button type="button" data-filter="final" class="filter-btn px-3 py-1.5 rounded text-xs font-bold transition">FINALES</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Mobile Filters -->
-    <div class="md:hidden flex justify-around py-2 bg-slate-800 border-t border-slate-700" role="group" aria-label="Filtros móviles">
-      <button type="button" data-filter="all" class="filter-btn text-[10px] font-bold text-white bg-slate-700 px-3 py-1 rounded border border-slate-600 shadow">TODO</button>
-      <button type="button" data-filter="open" class="filter-btn text-[10px] font-bold text-slate-400 px-3 py-1">OPENS</button>
-      <button type="button" data-filter="final" class="filter-btn text-[10px] font-bold text-slate-400 px-3 py-1">FINALES</button>
+    <div class="md:hidden flex justify-around py-2 bg-slate-800 border-t border-slate-700 gap-2 px-3" role="group" aria-label="Filtros móviles">
+      <button type="button" data-filter="all" class="filter-btn flex-1 text-[10px] font-bold px-3 py-1.5 rounded transition">TODO</button>
+      <button type="button" data-filter="open" class="filter-btn flex-1 text-[10px] font-bold px-3 py-1.5 rounded transition">OPENS</button>
+      <button type="button" data-filter="final" class="filter-btn flex-1 text-[10px] font-bold px-3 py-1.5 rounded transition">FINALES</button>
     </div>
   </nav>
 
@@ -164,7 +164,7 @@
   </main>
 
   <footer class="bg-slate-950 border-t border-slate-900 py-8 text-center text-slate-500 text-sm">
-    <p class="font-display text-xl text-slate-300 mb-2">CALENDARIO CROSSFIT CHILE</p>
+    <p class="font-display text-xl text-slate-300 mb-2">CALENDARIO CROSSFIT CHILE / LATAM</p>
     <p class="text-xs opacity-60">Las fechas tentativas están sujetas a cambios por los organizadores.</p>
   </footer>
 
@@ -282,7 +282,7 @@
         dateEnd: new Date(2026, 2, 14),
         type: "final",
         brand: "frente",
-        desc: "Competencia Presencial Categoría Scaled.",
+        desc: "Competencia presencial categoría Scaled.",
         location: "Paine, RM",
         link: "https://facewod.com/competition/226",
         ig: "https://www.instagram.com/frente.paine/",
@@ -304,21 +304,24 @@
         details: "Duplas al límite. All gas. No Limits. Competencia presencial sin open previo para duplas.",
         isTentative: false
       },
+
+      /* ✅ ACTUALIZADO con la información del post adjunto */
       {
         id: 5,
-        org: "Open Online",
+        org: "OPEN 2026 LATAM",
         title: "Strongfit Games",
-        dateStart: new Date(2026, 4, 5),
-        dateEnd: new Date(2026, 4, 15),
+        dateStart: new Date(2026, 2, 30), // 30 marzo 2026
+        dateEnd: new Date(2026, 3, 13),   // 13 abril 2026
         type: "open",
         brand: "strongfit",
-        desc: "Clasificatorio Latam Games.",
-        location: "Online",
+        desc: "Clasificatorio oficial LATAM para Chile, Argentina y Brasil.",
+        location: "Online (Chile / Argentina / Brasil)",
         link: "https://www.instagram.com/strongfitgames_latam",
-        ig: "https://www.instagram.com/strongfitgames_latam?igsh=MjZyZmJ6bmVweWd1",
-        details: "Fechas estimadas basadas en la temporada anterior (Mayo).",
-        isTentative: true
+        ig: "https://www.instagram.com/strongfitgames_latam",
+        details: "Fecha confirmada por Strongfit Games LATAM: OPEN 2026 del 30 de marzo al 13 de abril. Será el clasificatorio oficial para las ediciones de Chile, Argentina y Brasil, incluyendo la primera edición oficial de Brasil.",
+        isTentative: false
       },
+
       {
         id: 6,
         org: "EDICIÓN INVIERNO: DUPLAS",
@@ -327,11 +330,11 @@
         dateEnd: new Date(2026, 6, 5),
         type: "final",
         brand: "strongfit",
-        desc: "Final Presencial - Formato Duplas",
+        desc: "Final presencial - formato Duplas.",
         location: "Centro Cultural Chimkowe",
         link: "https://www.instagram.com/strongfitgames_latam",
-        ig: "https://www.instagram.com/strongfitgames_latam?igsh=MjZyZmJ6bmVweWd1",
-        details: "Elite/RX Mixto (Inscripción Directa). Duplas: RX Hombre, Scaled, Rookie. División según inscritos.",
+        ig: "https://www.instagram.com/strongfitgames_latam",
+        details: "Elite/RX Mixto (inscripción directa). Duplas: RX Hombre, Scaled, Rookie. División según inscritos.",
         isTentative: false
       },
       {
@@ -342,10 +345,10 @@
         dateEnd: new Date(2026, 6, 5),
         type: "final",
         brand: "strongfit",
-        desc: "Final Presencial - Categoría Masters Indy",
+        desc: "Final presencial - categoría Masters Indy.",
         location: "Centro Cultural Chimkowe",
         link: "https://www.instagram.com/strongfitgames_latam",
-        ig: "https://www.instagram.com/strongfitgames_latam?igsh=MjZyZmJ6bmVweWd1",
+        ig: "https://www.instagram.com/strongfitgames_latam",
         details: "Indy Hombres: Master 35 RX/Scaled, +40, +45, +50. Indy Mujeres: Master +35 RX/Scaled, 40, 45.",
         isTentative: false
       },
@@ -357,11 +360,11 @@
         dateEnd: new Date(2026, 6, 26),
         type: "final",
         brand: "wodstock",
-        desc: "Fitness Festival - Final Presencial.",
+        desc: "Fitness Festival - final presencial.",
         location: "Santiago, Chile",
         link: "https://boxpodium.com/en/event/69702f361d206b6bcdee39c5",
         ig: "https://www.instagram.com/wodstockchile?igsh=NGFjcjU4azJrc2h6",
-        details: "La gran fiesta del fitness de invierno. Auspiciador Oficial: HWM.",
+        details: "La gran fiesta del fitness de invierno. Auspiciador oficial: HWM.",
         isTentative: false
       }
     ];
@@ -371,9 +374,16 @@
     // =========================
     let currentFilter = 'all';
     let currentView = 'list';
-    let calendarDate = new Date(2026, 1, 1);
     let selectedEvent = null;
     let lastFocusedEl = null;
+
+    // Iniciar el calendario en el primer evento del año
+    const firstEventSorted = [...events].sort((a,b) => a.dateStart - b.dateStart)[0];
+    let calendarDate = new Date(
+      firstEventSorted.dateStart.getFullYear(),
+      firstEventSorted.dateStart.getMonth(),
+      1
+    );
 
     // =========================
     // HELPERS
@@ -382,10 +392,10 @@
     const fullMonths  = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 
     const BRAND = {
-      wodstock:  { card:'brand-wodstock',  btn:'bg-sky-600 hover:bg-sky-500',   icon:'fa-snowflake',      calBg:'cal-bg-wodstock' },
-      kilo:      { card:'brand-kilo',      btn:'bg-red-600 hover:bg-red-500',   icon:'fa-flag-checkered', calBg:'cal-bg-kilo' },
-      strongfit: { card:'brand-strongfit', btn:'bg-slate-600 hover:bg-slate-500',icon:'fa-dumbbell',      calBg:'cal-bg-strongfit' },
-      frente:    { card:'brand-frente',    btn:'bg-pink-600 hover:bg-pink-500', icon:'fa-umbrella-beach', calBg:'cal-bg-frente' }
+      wodstock:  { card:'brand-wodstock',  btn:'bg-sky-600 hover:bg-sky-500',    icon:'fa-snowflake',       calBg:'cal-bg-wodstock' },
+      kilo:      { card:'brand-kilo',      btn:'bg-red-600 hover:bg-red-500',    icon:'fa-flag-checkered',  calBg:'cal-bg-kilo' },
+      strongfit: { card:'brand-strongfit', btn:'bg-slate-600 hover:bg-slate-500',icon:'fa-dumbbell',        calBg:'cal-bg-strongfit' },
+      frente:    { card:'brand-frente',    btn:'bg-pink-600 hover:bg-pink-500',  icon:'fa-umbrella-beach',  calBg:'cal-bg-frente' }
     };
 
     function getBrandConfig(brand){
@@ -393,19 +403,40 @@
     }
 
     function pad2(n){ return String(n).padStart(2,'0'); }
+
+    function normalizeDate(date){
+      return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
     function ymd(date){
       return `${date.getFullYear()}${pad2(date.getMonth()+1)}${pad2(date.getDate())}`;
     }
+
     function nextDay(date){
-      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const d = normalizeDate(date);
       d.setDate(d.getDate() + 1);
       return d;
     }
+
     function formatDateShort(date){
       return `${date.getDate()} ${monthsShort[date.getMonth()]}`;
     }
+
     function formatDateLong(date){
       return `${date.getDate()} de ${fullMonths[date.getMonth()]}, ${date.getFullYear()}`;
+    }
+
+    function formatDateRangeShort(start, end){
+      if(!end || start.getTime() === end.getTime()) return formatDateShort(start);
+      if(start.getMonth() === end.getMonth()){
+        return `${start.getDate()} - ${end.getDate()} ${monthsShort[start.getMonth()]}`;
+      }
+      return `${formatDateShort(start)} - ${formatDateShort(end)}`;
+    }
+
+    function formatDateRangeLong(start, end){
+      if(!end || start.getTime() === end.getTime()) return formatDateLong(start);
+      return `${formatDateLong(start)} al ${formatDateLong(end)}`;
     }
 
     function escapeICS(text){
@@ -415,13 +446,16 @@
         .replace(/;/g, "\\;")
         .replace(/,/g, "\\,");
     }
+
     function sanitizeFilename(name){
       return String(name || "evento")
         .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
         .replace(/[^\w\-]+/g,"_")
         .replace(/_+/g,"_")
+        .replace(/^_+|_+$/g,'')
         .slice(0,60);
     }
+
     function nowStampUTC(){
       // YYYYMMDDTHHMMSSZ
       return new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/, "Z");
@@ -441,10 +475,22 @@
       return String(type || '').toUpperCase();
     }
 
+    function eventActionLabel(evt){
+      if(evt.type === 'open' || evt.type === 'inscripcion') return 'Inscripción';
+      return 'Ver info';
+    }
+
+    function eventIconEmoji(evt){
+      if(evt.type === 'inscripcion') return '📝';
+      if(evt.type === 'final') return '🏆';
+      return '💻';
+    }
+
     function updateVisibleCount(){
       const count = events.filter(shouldShowEvent).length;
       const el = document.getElementById('visible-count');
-      el.textContent = `Mostrando ${count} evento(s) · filtro: ${currentFilter.toUpperCase()}`;
+      const filterLabel = currentFilter === 'all' ? 'TODAS' : currentFilter.toUpperCase();
+      el.textContent = `Mostrando ${count} evento(s) · filtro: ${filterLabel}`;
     }
 
     // =========================
@@ -453,24 +499,23 @@
     function addToGoogleCalendar(){
       if(!selectedEvent) return;
 
-      const startYMD = ymd(selectedEvent.dateStart);
-      const endInclusive = selectedEvent.dateEnd ? selectedEvent.dateEnd : selectedEvent.dateStart;
+      const startYMD = ymd(normalizeDate(selectedEvent.dateStart));
+      const endInclusive = selectedEvent.dateEnd ? normalizeDate(selectedEvent.dateEnd) : normalizeDate(selectedEvent.dateStart);
       const endExclusiveYMD = ymd(nextDay(endInclusive));
 
       const text = encodeURIComponent(`${selectedEvent.title} - ${selectedEvent.org}`);
       const details = encodeURIComponent(`${selectedEvent.desc}\n\n${selectedEvent.details}\nLink: ${selectedEvent.link}`);
       const location = encodeURIComponent(selectedEvent.location);
 
-      // All-day template: dates=YYYYMMDD/YYYYMMDD (end exclusive)
       const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${startYMD}/${endExclusiveYMD}&details=${details}&location=${location}&sf=true&output=xml`;
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener');
     }
 
     function downloadICS(){
       if(!selectedEvent) return;
 
-      const startYMD = ymd(selectedEvent.dateStart);
-      const endInclusive = selectedEvent.dateEnd ? selectedEvent.dateEnd : selectedEvent.dateStart;
+      const startYMD = ymd(normalizeDate(selectedEvent.dateStart));
+      const endInclusive = selectedEvent.dateEnd ? normalizeDate(selectedEvent.dateEnd) : normalizeDate(selectedEvent.dateStart);
       const endExclusiveYMD = ymd(nextDay(endInclusive));
 
       const icsLines = [
@@ -496,7 +541,7 @@
 
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${sanitizeFilename(selectedEvent.org)}_${sanitizeFilename(selectedEvent.type)}.ics`;
+      a.download = `${sanitizeFilename(selectedEvent.title)}_${sanitizeFilename(selectedEvent.org)}.ics`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -512,22 +557,14 @@
       container.innerHTML = '<div class="timeline-line"></div>';
 
       const sortedEvents = events.slice().sort((a,b) => a.dateStart - b.dateStart);
-      let visibleCount = 0;
+      let visibleIndex = 0;
 
       sortedEvents.forEach(evt => {
         if(!shouldShowEvent(evt)) return;
-        visibleCount++;
+        visibleIndex++;
 
-        const isLeft = visibleCount % 2 !== 0;
-
-        let dateDisplay = formatDateShort(evt.dateStart);
-        if(evt.dateEnd && evt.dateStart.getTime() !== evt.dateEnd.getTime()){
-          if(evt.dateStart.getMonth() === evt.dateEnd.getMonth()){
-            dateDisplay = `${evt.dateStart.getDate()} - ${evt.dateEnd.getDate()} ${monthsShort[evt.dateStart.getMonth()]}`;
-          }else{
-            dateDisplay += ` - ${formatDateShort(evt.dateEnd)}`;
-          }
-        }
+        const isLeft = visibleIndex % 2 !== 0;
+        const dateDisplay = formatDateRangeShort(evt.dateStart, evt.dateEnd);
 
         const tentativeBadge = evt.isTentative
           ? `<span class="bg-yellow-400 text-slate-900 text-[10px] font-black px-1.5 py-0.5 rounded ml-2 shadow-sm tracking-wide">ESTIMADO</span>`
@@ -535,7 +572,7 @@
 
         const cfg = getBrandConfig(evt.brand);
         const pattern = evt.brand === 'kilo' ? '<div class="absolute inset-0 bg-checker z-0"></div>' : '';
-        const iconEmoji = evt.type === 'inscripcion' ? '📝' : (evt.type === 'final' ? '🏆' : '💻');
+        const iconEmoji = eventIconEmoji(evt);
 
         const html = `
           <div class="relative z-10 flex items-center justify-between w-full mb-10 ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'} flex-row-reverse group">
@@ -552,7 +589,7 @@
                 ${pattern}
                 <div class="relative z-10 p-5">
                   <div class="flex justify-between items-start mb-1 opacity-90">
-                    <div class="flex flex-col">
+                    <div class="flex flex-col pr-8">
                       <span class="text-[10px] font-bold uppercase tracking-widest text-white/80 mb-1 flex items-center">
                         ${iconEmoji} ${evt.title}
                       </span>
@@ -567,7 +604,7 @@
                     ${evt.desc} ${tentativeBadge}
                   </p>
 
-                  <div class="flex items-center justify-between">
+                  <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center text-sm font-bold bg-black/30 px-3 py-1.5 rounded backdrop-blur-sm text-white">
                       <i class="fa-regular fa-calendar mr-2 opacity-80"></i>
                       ${dateDisplay}
@@ -585,7 +622,7 @@
         container.insertAdjacentHTML('beforeend', html);
       });
 
-      if(visibleCount === 0){
+      if(visibleIndex === 0){
         container.insertAdjacentHTML('beforeend', `
           <div class="relative z-10 bg-slate-800/60 border border-slate-700 rounded-xl p-6 text-center text-slate-300">
             No hay eventos para el filtro seleccionado.
@@ -626,22 +663,20 @@
 
         const dayEvents = events.filter(evt => {
           if(!shouldShowEvent(evt)) return false;
-          const eStart = new Date(evt.dateStart.getFullYear(), evt.dateStart.getMonth(), evt.dateStart.getDate());
-          const eEnd = evt.dateEnd
-            ? new Date(evt.dateEnd.getFullYear(), evt.dateEnd.getMonth(), evt.dateEnd.getDate())
-            : eStart;
-          return currentDayDate >= eStart && currentDayDate <= eEnd;
-        });
+          const eStart = normalizeDate(evt.dateStart);
+          const eEnd = evt.dateEnd ? normalizeDate(evt.dateEnd) : eStart;
+          const day = normalizeDate(currentDayDate);
+          return day >= eStart && day <= eEnd;
+        }).sort((a,b) => a.dateStart - b.dateStart);
 
         const eventHtml = dayEvents.map(evt => {
           const cfg = getBrandConfig(evt.brand);
-          const iconEmoji = evt.type === 'inscripcion' ? '📝' : (evt.type === 'final' ? '🏆' : '💻');
           return `
             <button type="button"
               onclick="openModal(${evt.id}); event.stopPropagation();"
               class="event-bar ${cfg.calBg} text-white shadow hover:opacity-90 text-left"
               aria-label="Abrir ${evt.org} (${evt.title})">
-              ${iconEmoji} ${evt.title}
+              ${eventIconEmoji(evt)} ${evt.title}
             </button>
           `;
         }).join("");
@@ -658,7 +693,7 @@
     }
 
     function changeMonth(delta){
-      calendarDate.setMonth(calendarDate.getMonth() + delta);
+      calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + delta, 1);
       renderCalendar();
     }
 
@@ -672,30 +707,32 @@
       const isList = view === 'list';
       listBtn.setAttribute('aria-pressed', String(isList));
       calBtn.setAttribute('aria-pressed', String(!isList));
+
+      if(isList){
+        listBtn.classList.add('bg-slate-600','text-white','shadow');
+        listBtn.classList.remove('text-slate-400');
+        calBtn.classList.remove('bg-slate-600','text-white','shadow');
+        calBtn.classList.add('text-slate-400');
+      }else{
+        calBtn.classList.add('bg-slate-600','text-white','shadow');
+        calBtn.classList.remove('text-slate-400');
+        listBtn.classList.remove('bg-slate-600','text-white','shadow');
+        listBtn.classList.add('text-slate-400');
+      }
     }
 
     function switchView(view){
       currentView = view;
-      const listBtn = document.getElementById('view-list-btn');
-      const calBtn  = document.getElementById('view-calendar-btn');
       const listContainer = document.getElementById('list-view-container');
       const calContainer  = document.getElementById('calendar-view-container');
 
       if(view === 'list'){
         listContainer.classList.remove('hidden');
         calContainer.classList.add('hidden');
-        listBtn.classList.add('bg-slate-600','text-white','shadow');
-        listBtn.classList.remove('text-slate-400');
-        calBtn.classList.remove('bg-slate-600','text-white','shadow');
-        calBtn.classList.add('text-slate-400');
         renderListView();
       }else{
         listContainer.classList.add('hidden');
         calContainer.classList.remove('hidden');
-        calBtn.classList.add('bg-slate-600','text-white','shadow');
-        calBtn.classList.remove('text-slate-400');
-        listBtn.classList.remove('bg-slate-600','text-white','shadow');
-        listBtn.classList.add('text-slate-400');
         renderCalendar();
       }
 
@@ -704,25 +741,21 @@
 
     function setActiveFilterButtons(){
       document.querySelectorAll('.filter-btn').forEach(btn => {
-        const f = btn.dataset.filter;
-        const active = f === currentFilter;
+        const active = btn.dataset.filter === currentFilter;
 
-        // desktop style
-        btn.classList.toggle('bg-white', active && btn.classList.contains('md:px-3'));
-        btn.classList.toggle('text-slate-900', active && btn.classList.contains('md:px-3'));
-        btn.classList.toggle('shadow', active && btn.classList.contains('md:px-3'));
+        // reset base
+        btn.classList.remove(
+          'bg-white','text-slate-900','shadow',
+          'bg-slate-700','text-white','border','border-slate-600'
+        );
+        btn.classList.add('text-slate-400');
 
-        // unified: apply clean active/inactive for both
         if(active){
-          btn.classList.add('text-white');
+          // estilo activo unificado
           btn.classList.remove('text-slate-400');
-          if(btn.classList.contains('md:px-3') === false){
-            btn.classList.add('bg-slate-700','border','border-slate-600','shadow');
-          }
+          btn.classList.add('bg-slate-700','text-white','border','border-slate-600','shadow');
         }else{
-          btn.classList.add('text-slate-400');
-          btn.classList.remove('text-white');
-          btn.classList.remove('bg-slate-700','border','border-slate-600','shadow');
+          btn.classList.add('hover:text-white');
         }
       });
     }
@@ -734,7 +767,7 @@
       else renderCalendar();
     }
 
-    // Click handlers for filter buttons (desktop + mobile)
+    // Click handlers for filter buttons
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
       if(!btn || !btn.dataset.filter) return;
@@ -753,32 +786,28 @@
       const modal = document.getElementById('modal');
       const panel = document.getElementById('modal-panel');
       const header = document.getElementById('modal-header');
+      const cfg = getBrandConfig(selectedEvent.brand);
 
+      // Mejor jerarquía visual: evento grande + subtítulo
       document.getElementById('modal-type').innerText = eventTypeLabel(selectedEvent.type);
       document.getElementById('modal-title').innerText = selectedEvent.title;
 
-      const cfg = getBrandConfig(selectedEvent.brand);
       document.getElementById('modal-org').innerHTML =
         `<i class="fa-solid ${cfg.icon}"></i> ${selectedEvent.org} ${selectedEvent.isTentative ? '<span class="text-xs opacity-80">(Estimado)</span>' : ''}`;
 
-      let dateStr = formatDateLong(selectedEvent.dateStart);
-      if(selectedEvent.dateEnd && selectedEvent.dateStart.getTime() !== selectedEvent.dateEnd.getTime()){
-        dateStr += ` al ${formatDateLong(selectedEvent.dateEnd)}`;
-      }
-
-      document.getElementById('modal-date').innerText = dateStr;
+      document.getElementById('modal-date').innerText = formatDateRangeLong(selectedEvent.dateStart, selectedEvent.dateEnd);
       document.getElementById('modal-location').innerText = selectedEvent.location;
       document.getElementById('modal-desc').innerText = selectedEvent.desc;
       document.getElementById('modal-details').innerText = selectedEvent.details;
 
-      document.getElementById('modal-ig-link').href = selectedEvent.ig;
-      document.getElementById('modal-action-link').href = selectedEvent.link;
+      document.getElementById('modal-ig-link').href = selectedEvent.ig || selectedEvent.link;
+      document.getElementById('modal-action-link').href = selectedEvent.link || selectedEvent.ig || '#';
 
       header.className = `p-6 relative shrink-0 ${cfg.card}`;
 
       const actionBtn = document.getElementById('modal-action-link');
       actionBtn.className = `flex items-center justify-center gap-2 py-3 rounded-lg font-bold text-white shadow-lg transition transform hover:-translate-y-0.5 ${cfg.btn} text-sm`;
-      actionBtn.innerHTML = `<span>${selectedEvent.isTentative ? 'Ver Info' : 'Inscripción'}</span> <i class="fa-solid fa-arrow-right"></i>`;
+      actionBtn.innerHTML = `<span>${eventActionLabel(selectedEvent)}</span> <i class="fa-solid fa-arrow-right"></i>`;
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -830,6 +859,7 @@
 
     // INIT
     setActiveFilterButtons();
+    setViewButtonState('list');
     renderListView();
   </script>
 </body>
