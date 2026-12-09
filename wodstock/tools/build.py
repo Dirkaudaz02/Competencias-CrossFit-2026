@@ -14,7 +14,7 @@ MARKER = "__WOD_DATA__"
 DAYS = {11, 12, 13}
 CANONICAL_URL = "https://dirkaudaz02.github.io/Competencias-CrossFit-2026/wodstock/"
 VENUES = {"Red Bull Arena", "Cancha", "HWM Arena"}
-PUBLIC_ATHLETE_FIELDS = {"name", "category", "box", "heat", "lane"}
+PUBLIC_ATHLETE_FIELDS = {"name", "category", "box", "boxes", "heat", "lane"}
 PUBLIC_ASSIGNMENT_FIELDS = {"name", "heat", "lane"}
 
 def normal(s):
@@ -98,7 +98,9 @@ def checked(schedule_doc, roster_doc, scores_doc):
     for a in roster_doc["athletes"]:
         name, heat, lane = a["name"], a["heat"], a["lane"]
         if (set(a) - PUBLIC_ATHLETE_FIELDS or not clean_text(name) or not clean_text(a["category"])
-                or ("box" in a and not clean_text(a["box"])) or type(heat) is not int
+                or ("box" in a and not clean_text(a["box"]))
+                or ("boxes" in a and (not isinstance(a["boxes"],list) or not all(clean_text(x) for x in a["boxes"])))
+                or type(heat) is not int
                 or heat not in heat_info or not valid_lane(lane)):
             errors.append(f"Registro inválido en la nómina del viernes: {name!r}")
         if (heat, lane) in seen_lanes:
@@ -213,7 +215,9 @@ def build(root, data_dir, output, baseline_file, write):
                    assignments=assignments,canonicalUrl=CANONICAL_URL,
                    shareInfo=share_info,instagramUrl=instagram,watchUrl=watch,ticketsUrl=tickets,mapsUrl=maps)
     baseline = previous_data(baseline_file)
-    if baseline and (baseline["athletes"] != payload["athletes"] or
+    def assignment_core(rows):
+        return [{k:v for k,v in a.items() if k not in {"box","boxes"}} for a in rows]
+    if baseline and (assignment_core(baseline["athletes"]) != assignment_core(payload["athletes"]) or
                      [s for s in baseline["schedule"] if s["day"] == 11] !=
                      [s for s in payload["schedule"] if s["day"] == 11]):
         raise ValueError("La nómina o el horario confirmado del viernes cambió. Detener y cotejar como corrección independiente.")

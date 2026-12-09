@@ -22,7 +22,7 @@ p,h1,h2,h3{margin:0}
 .hero h1{margin:.13em 0 .22em;max-width:100%;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:950;font-style:italic;font-size:clamp(2rem,9vw,var(--f89));letter-spacing:-.055em;line-height:.91;text-shadow:0 3px 21px #1d0905a0}
 .hero .title-alt{display:block;color:#ffe6bf}
 .hero .hero-meta{font-size:clamp(.875rem,2.3vw,1.0625rem);font-weight:630;color:#fff1dd}
-.filter{margin:21px 0 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr) minmax(0,.62fr) minmax(0,.90fr) minmax(0,1.12fr) auto;gap:13px;align-items:end;background:#201a17;border:1px solid var(--edge);border-radius:21px;padding:21px;box-shadow:0 13px 34px #0003}
+.filter{margin:21px 0 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr) minmax(0,.62fr) minmax(0,.90fr) minmax(0,1.12fr) minmax(0,.90fr) auto;gap:13px;align-items:end;background:#201a17;border:1px solid var(--edge);border-radius:21px;padding:21px;box-shadow:0 13px 34px #0003}
 label{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--muted);font-size:var(--f13);font-weight:720}
 input[type=search],select,button{min-height:47px;min-width:0;font:inherit;font-size:1rem;border-radius:13px;border:1px solid #6e5040;color:var(--ink);background:#140f0d;padding:.55em .76em}
 input[type=search],select{width:100%}input::placeholder{color:#c1a99a}
@@ -48,7 +48,7 @@ button:hover{background:#5a3220}
 .day{font-size:var(--f21);color:var(--muted);font-weight:690;margin:0 0 13px}
 .empty{border:1px dashed #704b33;border-radius:21px;padding:21px;color:var(--muted)}
 .sources{max-width:100%;margin-top:34px;border-top:1px solid var(--edge);padding-top:13px}
-@media(max-width:900px){.filter{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.filter .search{grid-column:1/-1}}
+@media(max-width:900px){.filter{grid-template-columns:repeat(5,minmax(0,1fr)) auto}.filter .search{grid-column:1/-1}}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.filter button{grid-column:1/-1;justify-self:stretch}.slot{grid-template-columns: minmax(4.5ch,7ch) minmax(0,1fr)}}
 @media(max-width:365px){main{width:calc(100% - 1.25rem)}.filter,.hero{padding:13px}.hero h1{font-size:1.95rem}.slot{gap:8px}.time{font-size:1.75rem}.selected h2,.sectionHead h2{font-size:1.75rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -75,8 +75,9 @@ button:hover{background:#5a3220}
 <label for="block">Bloque<select id="block"><option value="">AM y PM</option><option>AM</option><option>PM</option></select></label>
 <label for="venue">Escenario<select id="venue"><option value="">Todos</option></select></label>
 <label for="category">Categoría<select id="category"><option value="">Todas</option></select></label>
+<label for="box">Box<select id="box" aria-describedby="scope"><option value="">Todos los boxes</option></select></label>
 <button type="button" id="clear">Limpiar</button>
-</div><p class="note" id="scope">El filtro por box solo cubre afiliaciones verificadas.</p>
+</div><p class="note" id="scope">El filtro Box muestra afiliaciones cotejadas con BoxPodium. Los PDF no informan el box y no todos los atletas tienen uno registrado.</p>
 <div id="selected" hidden></div>
 <section id="roster" hidden><div class="sectionHead"><h2>Atletas y equipos del viernes</h2><p class="muted small" id="rosterCount"></p></div><div class="grid" id="athResults"></div></section>
 <section aria-labelledby="agendaHeading"><div class="sectionHead"><h2 id="agendaHeading">Agenda</h2><p class="muted small" id="count" aria-live="polite"></p></div><div id="agenda"></div></section>
@@ -132,10 +133,18 @@ const categoryKey=(heat,fallback)=>categoryParts(heatMap.get(Number(heat))?.cate
 const categoryChoices=new Map();
 for(const h of DATA.heats)for(const c of categoryParts(h.category))categoryChoices.set(norm(c),c);
 for(const c of [...categoryChoices.values()].sort((a,b)=>a.localeCompare(b,"es")))$("category").append(new Option(c,norm(c)));
-function select(a,reset=false){if(reset)for(const k of ["day","block","venue","category"])$(k).value="";picked=a??null;$("find").value=a?.name??"";render();}
+const athleteBoxes=a=>[a.box,...(Array.isArray(a.boxes)?a.boxes:[])].filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim());
+const boxText=a=>[...new Set(athleteBoxes(a))].join(" / ");
+const boxChoices=new Map();
+for(const a of DATA.athletes)for(const name of athleteBoxes(a)){
+ if(!boxChoices.has(norm(name)))boxChoices.set(norm(name),name);
+}
+for(const name of [...boxChoices.values()].sort((a,b)=>a.localeCompare(b,"es")))$("box").append(new Option(name,norm(name)));
+$("box").disabled=!boxChoices.size;
+function select(a,reset=false){if(reset)for(const k of ["day","block","venue","category","box"])$(k).value="";picked=a??null;$("find").value=a?.name??"";render();}
 $("clear").onclick=()=>{select(null,true);$("find").focus?.();};
 $("find").addEventListener("input",()=>{picked=null;render();});
-for(const key of ["day","block","venue","category"])$(key).addEventListener("change",render);
+for(const key of ["day","block","venue","category","box"])$(key).addEventListener("change",render);
 
 function dayStatus(a,d){
  const assignment=assignmentFor(a,d);
@@ -214,13 +223,14 @@ function render(){
  const heatRequest=normalized.match(/(?:^| )heat (\d+)(?: |$)/);
  const explicitHeat=heatRequest?Number(heatRequest[1]):null;
  const keys=keywords(explicitHeat===null?raw:normalized.replace(/\bheat \d+\b/g," ").trim());
- const hasSearch=keys.length>0||explicitHeat!==null;
+ const boxFilter=$("box").value;
+ const hasSearch=keys.length>0||explicitHeat!==null||!!boxFilter;
  const pureHeat=explicitHeat!==null&&!keys.length;
  const day=$("day").value,block=$("block").value,venue=$("venue").value,division=$("category").value;
- const matching=(picked?[picked]:hasSearch?DATA.athletes.filter(a=>(explicitHeat===null||(pureHeat?Number(a.heat)===explicitHeat:hasHeat(a,explicitHeat)))&&matches([a.name,a.box,category(a),"Heat",a.heat].join(" "),keys)):[]).filter(a=>!division||categoryKey(a.heat,category(a)).includes(division));
+ const matching=(picked?[picked]:hasSearch?DATA.athletes.filter(a=>(explicitHeat===null||(pureHeat&&!boxFilter?Number(a.heat)===explicitHeat:hasHeat(a,explicitHeat)))&&matches([a.name,boxText(a),category(a),"Heat",a.heat].join(" "),keys)):[]).filter(a=>(!division||categoryKey(a.heat,category(a)).includes(division))&&(!boxFilter||athleteBoxes(a).some(name=>norm(name)===boxFilter)));
  const exactNameMatches=keys.length?matching.filter(a=>norm(a.name)===norm(keys.join(" "))):[];
  const hits=exactNameMatches.length?exactNameMatches:matching;
- const exact=(picked&&hits.includes(picked)?picked:null)||(!pureHeat&&hits.length===1?hits[0]:null);
+ const exact=(picked&&hits.includes(picked)?picked:null)||((!pureHeat||boxFilter)&&hits.length===1?hits[0]:null);
  let shareButton=null;
  const selectCard=$("selected");selectCard.replaceChildren();selectCard.hidden=!exact;
  if(!selectCard.hidden){
@@ -228,18 +238,18 @@ function render(){
   line(d,"p","tag","Itinerario personal");
   line(d,"h2","",exact.name).tabIndex=-1;
   const fridayVisible=!day||day==="11";
-  line(d,"p","",displayCategory(category(exact))+(fridayVisible?" · Viernes: heat "+exact.heat+(exact.lane?", carril "+exact.lane:""):"")+(exact.box?" · "+exact.box:""));
+  line(d,"p","",displayCategory(category(exact))+(fridayVisible?" · Viernes: heat "+exact.heat+(exact.lane?", carril "+exact.lane:""):"")+(boxText(exact)?" · "+boxText(exact):""));
   shareButton=addShare(d);
  }
  const scheduledMatches=s=>matches([s.kind==="award"?"Premiación premiaciones":"",s.wod,s.category,s.venue,s.block,s.heat==null?"":"Heat "+s.heat,days[s.day],s.note].join(" "),keys);
- const personQuery=!!exact||(!pureHeat&&hits.length>0&&!schedule.some(scheduledMatches));
+ const personQuery=!!exact||!!boxFilter||(!pureHeat&&hits.length>0&&!schedule.some(scheduledMatches));
  const matchingHeats=new Set(hits.map(a=>Number(a.heat)));
  const roster=$("roster"),ath=$("athResults");ath.replaceChildren();roster.hidden=!hasSearch||!!exact||!hits.length||Boolean(!personQuery&&day&&day!=="11");
  $("rosterCount").textContent=hits.length+" coincidencias"+(hits.length>24?" · mostrando 24":"");
  if(!roster.hidden)for(const a of hits.slice(0,24)){
   const d=line(ath,"article","card team"), info=line(d,"div");
   line(info,"h3","",a.name);
-  line(info,"p","muted small",[displayCategory(category(a)),"Heat "+a.heat,a.lane?"Carril "+a.lane+" (vie.)":"",a.box].filter(Boolean).join(" · "));
+  line(info,"p","muted small",[displayCategory(category(a)),"Heat "+a.heat,a.lane?"Carril "+a.lane+" (vie.)":"",boxText(a)].filter(Boolean).join(" · "));
   const btn=line(d,"button","","Ver");btn.type="button";btn.setAttribute("aria-label","Ver agenda de "+a.name);btn.onclick=()=>{select(a);document.getElementById("selected").querySelector?.("h2")?.focus();};
  }
 
@@ -279,7 +289,7 @@ function render(){
   }
  }
  if(!slots.length){
-  const msg=personQuery&&!exact?"Elige un atleta de la lista para ver solo su itinerario.":personQuery&&(block||venue)?"No hay horarios de este atleta con el bloque o escenario seleccionado.":"No hay coincidencias con estos filtros. Prueba con un apellido, una categoría o el número de heat.";
+  const msg=boxFilter&&!hits.length?"No hay atletas de este box con los filtros seleccionados.":personQuery&&!exact?"Elige un atleta de la lista para ver solo su itinerario.":personQuery&&(block||venue)?"No hay horarios de este atleta con el bloque o escenario seleccionado.":"No hay coincidencias con estos filtros. Prueba con un apellido, una categoría o el número de heat.";
   line(out,"p","empty",msg);
  }
  for(const d of [11,12,13]){
