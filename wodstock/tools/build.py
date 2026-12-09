@@ -197,6 +197,10 @@ def build(root, data_dir, output, baseline_file, write):
     logistics=json.loads(logistics_file.read_text()) if logistics_file.exists() else {}
     share_info=logistics.get("shareInfo", [])
     instagram=logistics.get("instagramUrl")
+    watch=logistics.get("watchUrl")
+    tickets=logistics.get("ticketsUrl")
+    if (watch is not None and watch != "https://www.youtube.com/@wodstockchile654") or (tickets is not None and tickets != "https://www.ecopass.cl/events/evento/19779"):
+        raise ValueError("Enlaces oficiales de transmisión o entradas inválidos.")
     if (not isinstance(share_info,list) or any(not isinstance(line,str) or not line.strip() for line in share_info)
             or (instagram is not None and instagram != "https://www.instagram.com/wodstockchile/")):
         raise ValueError("Información logística inválida.")
@@ -204,7 +208,7 @@ def build(root, data_dir, output, baseline_file, write):
     payload = dict(heats=schedule_doc["heats"],schedule=schedule_doc["schedule"],
                    awards=schedule_doc["awards"],athletes=roster_doc["athletes"],
                    assignments=assignments,canonicalUrl=CANONICAL_URL,
-                   shareInfo=share_info,instagramUrl=instagram)
+                   shareInfo=share_info,instagramUrl=instagram,watchUrl=watch,ticketsUrl=tickets)
     baseline = previous_data(baseline_file)
     if baseline and (baseline["athletes"] != payload["athletes"] or
                      [s for s in baseline["schedule"] if s["day"] == 11] !=

@@ -79,7 +79,7 @@ button:hover{background:#5a3220}
 <div id="selected" hidden></div>
 <section id="roster" hidden><div class="sectionHead"><h2>Atletas y equipos del viernes</h2><p class="muted small" id="rosterCount"></p></div><div class="grid" id="athResults"></div></section>
 <section aria-labelledby="agendaHeading"><div class="sectionHead"><h2 id="agendaHeading">Agenda</h2><p class="muted small" id="count" aria-live="polite"></p></div><div id="agenda"></div></section>
-<section id="official" class="card official" aria-labelledby="officialTitle" hidden><h2 id="officialTitle">Información oficial</h2><p><a id="officialInstagram" target="_blank" rel="noopener noreferrer">Instagram de Wodstock Chile ↗</a></p></section>
+<section id="official" class="card official" aria-labelledby="officialTitle" hidden><h2 id="officialTitle">Información oficial</h2><p><a id="officialTickets" target="_blank" rel="noopener noreferrer" hidden>Comprar entradas ↗</a></p><p><a id="officialWatch" target="_blank" rel="noopener noreferrer" hidden>Canal oficial para ver la transmisión ↗</a></p><p><a id="officialInstagram" target="_blank" rel="noopener noreferrer" hidden>Instagram de Wodstock Chile ↗</a></p></section>
 <footer class="sources note">Fuentes: Cronograma General SH26 Atletas y Heats Viernes 11. Guía no oficial. Los horarios pueden cambiar.</footer>
 </main>
 <script>
@@ -161,7 +161,10 @@ function httpLink(candidate){
 }
 function publicLink(){return httpLink(DATA.canonicalUrl)||httpLink(typeof location!=="undefined"?location.href:"");}
 const instagram=httpLink(DATA.instagramUrl);
-if(instagram){$("officialInstagram").href=instagram;$("official").hidden=false;}
+const watch=httpLink(DATA.watchUrl),tickets=httpLink(DATA.ticketsUrl);
+for(const [id,url] of [["officialInstagram",instagram],["officialWatch",watch],["officialTickets",tickets]]){
+ if(url){$(id).href=url;$(id).hidden=false;$("official").hidden=false;}
+}
 function itineraryText(a,slots){
  const text=["Wodstock Summer Heat 2026",a.name+" · "+displayCategory(category(a)), "Estadio Mayor, Peñalolén · Hora de Santiago de Chile"];
  for(const d of [11,12,13]){
@@ -175,8 +178,10 @@ function itineraryText(a,slots){
   }
  }
  const shareInfo=Array.isArray(DATA.shareInfo)?[...new Set(DATA.shareInfo.filter(v=>typeof v==="string").map(v=>v.trim()).filter(Boolean))]:[];
- if(shareInfo.length)text.push("",...shareInfo);
  const url=publicLink();if(url)text.push("","Cronograma: "+url);
+ if(tickets)text.push("Entradas: "+tickets);
+ if(watch)text.push("Canal oficial de Wodstock (transmisiones): "+watch);
+ if(shareInfo.length)text.push("",...shareInfo);
  return text.join("\n");
 }
 async function shareItinerary(ui,a,slots){
