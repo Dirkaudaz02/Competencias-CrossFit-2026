@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow">
+<title>Wodstock · Cronograma Summer Heat 2026</title>
+<style>
+:root{
+ color-scheme:dark;--bg:#100e0d;--card:#1e1916;--edge:#413127;--ink:#fff8ec;--muted:#d1bfb1;--fire:#ff762b;--gold:#ffc25a;--soft:#322116;
+ --f13:.8125rem;--f21:1.3125rem;--f34:2.125rem;--f55:3.4375rem;--f89:5.5625rem;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif
+}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 16% 0,#322118 0,transparent 54%);line-height:1.45}
+main{width:min(100% - 2rem,73rem);margin:auto;padding:clamp(13px,4vw,55px) 0 34px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(265px,35vw,400px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(21px,5vw,55px);border:1px solid #975130;border-radius:34px;background:radial-gradient(ellipse at 84% 7%,#ffbe57 0,#e35a17 19%,#872508 45%,transparent 68%),linear-gradient(126deg,#201410 3%,#291006 52%,#aa350d 100%);box-shadow:0 21px 55px #0005}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(87deg,#140a07b8,transparent 75%),linear-gradient(0deg,#120c0be5,transparent 68%),repeating-linear-gradient(142deg,transparent 0 19px,#ffca5912 20px 21px,transparent 22px 37px)}
+.hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;top:15%;right:-11%;width:75%;aspect-ratio:2.9;border:1px solid #ffc76988;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 34px #ffb94f63,inset 0 0 21px #ffb94f46}
+p,h1,h2,h3{margin:0}
+.kicker,.tag{font-size:var(--f13);font-weight:750;letter-spacing:.085em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:.13em 0 .22em;max-width:100%;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:950;font-style:italic;font-size:clamp(2rem,9vw,var(--f89));letter-spacing:-.055em;line-height:.91;text-shadow:0 3px 21px #1d0905a0}
+.hero .title-alt{display:block;color:#ffe6bf}
+.hero .hero-meta{font-size:clamp(.875rem,2.3vw,1.0625rem);font-weight:630;color:#fff1dd}
+.filter{margin:21px 0 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr) minmax(0,.62fr) minmax(0,.90fr) minmax(0,1.12fr) auto;gap:13px;align-items:end;background:#201a17;border:1px solid var(--edge);border-radius:21px;padding:21px;box-shadow:0 13px 34px #0003}
+label{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--muted);font-size:var(--f13);font-weight:720}
+input[type=search],select,button{min-height:47px;min-width:0;font:inherit;font-size:1rem;border-radius:13px;border:1px solid #6e5040;color:var(--ink);background:#140f0d;padding:.55em .76em}
+input[type=search],select{width:100%}input::placeholder{color:#c1a99a}
+button{cursor:pointer;background:#392317;color:#ffe4bc;font-weight:720}
+button:hover{background:#5a3220}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.note{margin:13px 0 0;color:var(--muted);font-size:var(--f13);max-width:66ch}
+.sectionHead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:34px 0 13px}
+.sectionHead h2{font-size:var(--f34);line-height:1.15;letter-spacing:-.045em;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#261d18,var(--card) 65%);border:1px solid var(--edge);border-radius:21px;min-width:0;padding:clamp(13px,3vw,21px)}
+.card h3{font-size:var(--f21);font-weight:740;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}
+.team{display:flex;align-items:center;justify-content:space-between;gap:13px}
+.team button{flex:none;font-size:var(--f13)}
+.slot{display:grid;grid-template-columns:minmax(5ch,102px) minmax(0,1fr);align-items:start;gap:13px}
+.time{display:block;font-size:var(--f34);font-weight:850;color:var(--gold);letter-spacing:-.06em;line-height:1.1;font-variant-numeric:tabular-nums}
+.slot h3,.selected h2{margin:.17em 0}
+.venue{font-weight:680;color:#ffe6cf;margin:4px 0}
+.muted,.small{color:var(--muted)}.small{font-size:var(--f13)}
+.selected{border-color:#80502e;margin:21px 0 0;background:linear-gradient(105deg,#402417,#221811 74%)}
+.selected h2{font-size:var(--f34);letter-spacing:-.035em;line-height:1.2}
+.picked{color:var(--gold);margin-top:5px}
+.day{font-size:var(--f21);color:var(--muted);font-weight:690;margin:0 0 13px}
+.empty{border:1px dashed #704b33;border-radius:21px;padding:21px;color:var(--muted)}
+.sources{max-width:100%;margin-top:34px;border-top:1px solid var(--edge);padding-top:13px}
+@media(max-width:900px){.filter{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.filter .search{grid-column:1/-1}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.filter button{grid-column:1/-1;justify-self:stretch}.slot{grid-template-columns: minmax(4.5ch,7ch) minmax(0,1fr)}}
+@media(max-width:365px){main{width:calc(100% - 1.25rem)}.filter,.hero{padding:13px}.hero h1{font-size:1.95rem}.slot{gap:8px}.time{font-size:1.75rem}.selected h2,.sectionHead h2{font-size:1.75rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.status-note{padding:13px 21px;margin:13px 0 0;border:1px solid #735033;border-radius:21px;background:#2d1e16;color:#ffe9cc;font-size:.9375rem}.status-note p+p{margin-top:6px}.status-note strong{color:var(--gold)}.day .day-state{display:inline-block;font-size:var(--f13);color:var(--gold);background:#302015;border:1px solid #654325;border-radius:999px;padding:4px 8px;margin-left:8px;vertical-align:middle;font-weight:650}
+.pending-day{margin-top:21px}.day-note{font-size:var(--f13);color:#ffe6c0;margin:-4px 0 13px;padding:8px 13px;background:#2d1e16;border-left:3px solid var(--gold);border-radius:0 8px 8px 0}.pending-box{padding:13px 21px;border:1px solid var(--edge);background:var(--card);border-radius:21px;color:var(--muted)}.pending-box summary{min-height:44px;display:list-item;list-style-position:inside;padding:10px 0;font-weight:750;cursor:pointer;color:var(--gold)}.pending-box .grid{margin:8px 0}.pending-box p{margin:0 0 4px}.pending-box[open]{padding-bottom:21px}.day:not(:first-child){margin-top:21px}
+
+.share{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin-top:13px}
+.share button{border-color:#a2613d;background:#4a291a}
+.share button:hover:not(:disabled){background:#63391f}
+.share button:disabled{opacity:.55;cursor:not-allowed}
+.shareFallback{flex-basis:100%;display:grid;gap:6px}
+.shareFallback textarea{width:100%;min-height:8rem;max-height:22rem;resize:vertical;padding:10px 12px;border:1px solid #a2613d;border-radius:9px;background:#140f0d;color:var(--ink);font:inherit}
+.official{margin-top:21px}.official h2{font-size:var(--f21);margin-bottom:6px}.official a{color:var(--gold)}
+.change{margin-top:6px;font-size:var(--f13);color:#ffe3b3}
+@media print{.share{display:none}}
+</style></head>
+<body>
+<main>
+<header class="hero"><p class="kicker">Summer Heat 2026 · Estadio Mayor, Peñalolén</p><h1>WODSTOCK<span class="title-alt">CRONOGRAMA</span></h1><p class="hero-meta">11–13 de diciembre · Hora de Santiago de Chile</p></header>
+<div class="filter">
+<label class="search" for="find">Nombre, box, categoría o heat<input type="search" id="find" placeholder="Ej.: nombre y apellido, Rookie, Heat 11" autocomplete="off"></label>
+<label for="day">Día<select id="day"><option value="">Los tres días</option><option value="11">Viernes 11</option><option value="12">Sábado 12</option><option value="13">Domingo 13</option></select></label>
+<label for="block">Bloque<select id="block"><option value="">AM y PM</option><option>AM</option><option>PM</option></select></label>
+<label for="venue">Escenario<select id="venue"><option value="">Todos</option></select></label>
+<label for="category">Categoría<select id="category"><option value="">Todas</option></select></label>
+<button type="button" id="clear">Limpiar</button>
+</div><p class="note" id="scope">El filtro por box solo cubre afiliaciones verificadas.</p>
+<div id="selected" hidden></div>
+<section id="roster" hidden><div class="sectionHead"><h2>Atletas y equipos del viernes</h2><p class="muted small" id="rosterCount"></p></div><div class="grid" id="athResults"></div></section>
+<section aria-labelledby="agendaHeading"><div class="sectionHead"><h2 id="agendaHeading">Agenda</h2><p class="muted small" id="count" aria-live="polite"></p></div><div id="agenda"></div></section>
+<section id="official" class="card official" aria-labelledby="officialTitle" hidden><h2 id="officialTitle">Información oficial</h2><p><a id="officialInstagram" target="_blank" rel="noopener noreferrer">Instagram de Wodstock Chile ↗</a></p></section>
+<footer class="sources note">Fuentes: Cronograma General SH26 Atletas y Heats Viernes 11. Guía no oficial. Los horarios pueden cambiar.</footer>
+</main>
+<script>
+"use strict";
+const DATA = __WOD_DATA__;
+const $=id=>document.getElementById(id);
+const days={11:"Viernes 11",12:"Sábado 12",13:"Domingo 13"};
+const norm=v=>String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const keywords=v=>norm(v).replace(/\bbeginners?\b/g,"beginner").replace(/\brookies\b/g,"rookie").replace(/\bmasc(?:ulino)?\b/g,"masculino").replace(/\bfem(?:enino)?\b/g,"femenino").split(/\s+/).filter(Boolean);
+const matches=(val,keys)=>{const k=keywords(val);return keys.every(w=>k.some(x=>x===w || (!/^\d+$/.test(w)&&x.startsWith(w))));};
+const heatMap=new Map(DATA.heats.map(h=>[Number(h.heat),h]));
+
+const category=a=>a.category||heatMap.get(Number(a.heat))?.category||"";
+const assignmentKey=(name,day)=>JSON.stringify([String(name),Number(day)]);
+const validPositive=x=>Number.isInteger(Number(x))&&Number(x)>0;
+const assignments=new Map();
+for(const a of Array.isArray(DATA.assignments)?DATA.assignments:[]){
+ if([12,13].includes(Number(a.day))&&a.name&&validPositive(a.heat))assignments.set(assignmentKey(a.name,a.day),a);
+}
+function assignmentFor(a,day){
+ if(!a)return null;
+ if(Number(day)===11)return {heat:Number(a.heat),lane:validPositive(a.lane)?Number(a.lane):null,verified:true};
+ const v=assignments.get(assignmentKey(a.name,day));
+ return v?{heat:Number(v.heat),lane:validPositive(v.lane)?Number(v.lane):null,verified:true}:{heat:Number(a.heat),lane:null,verified:false};
+}
+const hasHeat=(a,heat)=>[11,12,13].some(d=>assignmentFor(a,d).heat===heat);
+const changeKey=(name,day,wod)=>JSON.stringify([String(name),Number(day),norm(wod).replace(/\boddysey\b/g,"odyssey")]);
+const changes=new Map();
+for(const c of Array.isArray(DATA.changes)?DATA.changes:[]){
+ if(c.name&&c.wod&&days[Number(c.day)])changes.set(changeKey(c.name,c.day,c.wod),c);
+}
+function changeLabels(a,s){
+ const c=a?changes.get(changeKey(a.name,s.day,s.wod)):null;
+ if(!c)return [];
+ const labels=[];
+ if(c.fromTime&&c.toTime&&c.fromTime!==c.toTime)labels.push((c.fromConfirmed===false?"Hora de referencia → hora confirmada: ":"Hora anterior → hora nueva: ")+c.fromTime+" → "+c.toTime);
+ if(validPositive(c.fromHeat)&&validPositive(c.toHeat)&&Number(c.fromHeat)!==Number(c.toHeat))labels.push((c.fromConfirmed===false?"Heat de referencia → heat confirmado: ":"Heat anterior → heat nuevo: ")+c.fromHeat+" → "+c.toHeat);
+ return labels;
+}
+const displayCategory=v=>String(v??"").replace(/\s+(?:Heat\s+|H-)\d+/gi,"").replace(/\bMasc\b/g,"Masculino").replace(/\bFem\b/g,"Femenino").replace(/\bBeg\b/g,"Beginners").replace(/\s*\/\s*/g," / ").trim();
+let picked=null;
+function node(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;}
+function line(p,tag,cls,t){const n=node(tag,cls,t);p.append(n);return n;}
+const chronological=(a,b)=>Number(a.day)-Number(b.day)||String(a.time).localeCompare(String(b.time))||String(a.venue??"").localeCompare(String(b.venue??""));
+const schedule=DATA.schedule.map(s=>({...s,kind:"wod"})).concat(DATA.awards.map(s=>({...s,kind:"award",wod:"Premiación"}))).sort(chronological);
+for(const v of [...new Set(DATA.schedule.map(s=>s.venue).filter(Boolean))].sort())$("venue").append(new Option(v,v));
+const categoryParts=value=>displayCategory(value).split(/\s*\/\s*/).map(x=>x.trim().replace(/\bMujeres\b/i,"Femenino").replace(/\bHombres\b/i,"Masculino")).filter(Boolean);
+const categoryKey=(heat,fallback)=>categoryParts(heatMap.get(Number(heat))?.category||fallback).map(norm);
+const categoryChoices=new Map();
+for(const h of DATA.heats)for(const c of categoryParts(h.category))categoryChoices.set(norm(c),c);
+for(const c of [...categoryChoices.values()].sort((a,b)=>a.localeCompare(b,"es")))$("category").append(new Option(c,norm(c)));
+function select(a,reset=false){if(reset)for(const k of ["day","block","venue","category"])$(k).value="";picked=a??null;$("find").value=a?.name??"";render();}
+$("clear").onclick=()=>{select(null,true);$("find").focus?.();};
+$("find").addEventListener("input",()=>{picked=null;render();});
+for(const key of ["day","block","venue","category"])$(key).addEventListener("change",render);
+
+function dayStatus(a,d){
+ const assignment=assignmentFor(a,d);
+ if(Number(d)===11)return "Confirmado";
+ if(!assignment)return "Agenda general";
+ return assignment.verified?"Heat confirmado":"Horario de referencia";
+}
+function addShare(parent){
+ const section=line(parent,"div","share");
+ const button=line(section,"button","","Compartir mi itinerario");
+ button.type="button";
+ const status=line(section,"span","small muted");
+ status.setAttribute("role","status");
+ const fallback=line(section,"label","shareFallback","Selecciona y copia el texto:");
+ fallback.hidden=true;
+ const field=line(fallback,"textarea");
+ field.readOnly=true;
+ field.rows=6;
+ return {button,status,fallback,field};
+}
+function httpLink(candidate){
+ try{const url=new URL(candidate);return ["https:","http:"].includes(url.protocol)?url.href:"";}
+ catch{return "";}
+}
+function publicLink(){return httpLink(DATA.canonicalUrl)||httpLink(typeof location!=="undefined"?location.href:"");}
+const instagram=httpLink(DATA.instagramUrl);
+if(instagram){$("officialInstagram").href=instagram;$("official").hidden=false;}
+function itineraryText(a,slots){
+ const text=["Wodstock Summer Heat 2026",a.name+" · "+displayCategory(category(a)), "Estadio Mayor, Peñalolén · Hora de Santiago de Chile"];
+ for(const d of [11,12,13]){
+  const rows=slots.filter(s=>Number(s.day)===d);
+  if(!rows.length)continue;
+  const assignment=assignmentFor(a,d);
+  text.push("",days[d]+" de diciembre · "+dayStatus(a,d)+(assignment&&!assignment.verified?" (por confirmar por la organización)":""));
+  for(const s of rows){
+   let entry=[s.time,s.wod,s.venue,s.block,s.heat!=null?(assignment&&!assignment.verified?"Heat de referencia ":"Heat ")+s.heat:"",assignment?.verified&&assignment.lane?"Carril "+assignment.lane:"",s.note].filter(Boolean).join(" · ");
+   text.push(entry,...changeLabels(a,s));
+  }
+ }
+ const shareInfo=Array.isArray(DATA.shareInfo)?[...new Set(DATA.shareInfo.filter(v=>typeof v==="string").map(v=>v.trim()).filter(Boolean))]:[];
+ if(shareInfo.length)text.push("",...shareInfo);
+ const url=publicLink();if(url)text.push("","Cronograma: "+url);
+ return text.join("\n");
+}
+async function shareItinerary(ui,a,slots){
+ const content=itineraryText(a,slots);
+ if(typeof navigator!=="undefined"&&navigator.clipboard?.writeText){
+  try{await navigator.clipboard.writeText(content);ui.fallback.hidden=true;ui.status.textContent="Itinerario copiado. Pégalo donde quieras compartirlo.";return;}
+  catch{}
+ }
+ ui.status.textContent="Copia el itinerario del cuadro.";
+ ui.field.value=content;ui.fallback.hidden=false;
+ ui.field.focus?.();ui.field.select?.();
+ ui.field.setSelectionRange?.(0,content.length);
+}
+function render(){
+ const raw=$("find").value, normalized=norm(raw);
+ const heatRequest=normalized.match(/(?:^| )heat (\d+)(?: |$)/);
+ const explicitHeat=heatRequest?Number(heatRequest[1]):null;
+ const keys=keywords(explicitHeat===null?raw:normalized.replace(/\bheat \d+\b/g," ").trim());
+ const hasSearch=keys.length>0||explicitHeat!==null;
+ const pureHeat=explicitHeat!==null&&!keys.length;
+ const day=$("day").value,block=$("block").value,venue=$("venue").value,division=$("category").value;
+ const matching=(picked?[picked]:hasSearch?DATA.athletes.filter(a=>(explicitHeat===null||(pureHeat?Number(a.heat)===explicitHeat:hasHeat(a,explicitHeat)))&&matches([a.name,a.box,category(a),"Heat",a.heat].join(" "),keys)):[]).filter(a=>!division||categoryKey(a.heat,category(a)).includes(division));
+ const exactNameMatches=keys.length?matching.filter(a=>norm(a.name)===norm(keys.join(" "))):[];
+ const hits=exactNameMatches.length?exactNameMatches:matching;
+ const exact=(picked&&hits.includes(picked)?picked:null)||(!pureHeat&&hits.length===1?hits[0]:null);
+ let shareButton=null;
+ const selectCard=$("selected");selectCard.replaceChildren();selectCard.hidden=!exact;
+ if(!selectCard.hidden){
+  const d=line(selectCard,"div","card selected");
+  line(d,"p","tag","Itinerario personal");
+  line(d,"h2","",exact.name).tabIndex=-1;
+  const fridayVisible=!day||day==="11";
+  line(d,"p","",displayCategory(category(exact))+(fridayVisible?" · Viernes: heat "+exact.heat+(exact.lane?", carril "+exact.lane:""):"")+(exact.box?" · "+exact.box:""));
+  shareButton=addShare(d);
+ }
+ const scheduledMatches=s=>matches([s.kind==="award"?"Premiación premiaciones":"",s.wod,s.category,s.venue,s.block,s.heat==null?"":"Heat "+s.heat,days[s.day],s.note].join(" "),keys);
+ const personQuery=!!exact||(!pureHeat&&hits.length>0&&!schedule.some(scheduledMatches));
+ const matchingHeats=new Set(hits.map(a=>Number(a.heat)));
+ const roster=$("roster"),ath=$("athResults");ath.replaceChildren();roster.hidden=!hasSearch||!!exact||!hits.length||Boolean(!personQuery&&day&&day!=="11");
+ $("rosterCount").textContent=hits.length+" coincidencias"+(hits.length>24?" · mostrando 24":"");
+ if(!roster.hidden)for(const a of hits.slice(0,24)){
+  const d=line(ath,"article","card team"), info=line(d,"div");
+  line(info,"h3","",a.name);
+  line(info,"p","muted small",[displayCategory(category(a)),"Heat "+a.heat,a.lane?"Carril "+a.lane+" (vie.)":"",a.box].filter(Boolean).join(" · "));
+  const btn=line(d,"button","","Ver");btn.type="button";btn.setAttribute("aria-label","Ver agenda de "+a.name);btn.onclick=()=>{select(a);document.getElementById("selected").querySelector?.("h2")?.focus();};
+ }
+
+
+ const slots=schedule.filter(s=>{
+  if((day&&Number(day)!==Number(s.day))||(block&&block!==s.block)||(venue&&venue!==s.venue))return false;
+  if(explicitHeat!==null&&Number(s.heat)!==explicitHeat)return false;
+  if(division&&!categoryKey(s.heat,s.category).includes(division))return false;
+  if(!hasSearch)return true;
+  if(personQuery)return !!exact&&s.heat!=null&&Number(s.heat)===assignmentFor(exact,s.day).heat;
+  return scheduledMatches(s)||(Number(s.day)===11&&s.heat!=null&&matchingHeats.has(Number(s.heat)));
+ });
+ $("count").textContent=slots.length+" "+(slots.length===1?"horario":"horarios")+(personQuery&&exact?" del itinerario":"");
+
+ if(shareButton){
+  shareButton.button.disabled=!slots.length;
+  shareButton.button.onclick=()=>shareItinerary(shareButton,exact,slots);
+ }
+ const out=$("agenda");out.replaceChildren();
+ const dayTitle=(parent,d)=>{const heading=line(parent,"h3","day",days[d]+" de diciembre");line(heading,"span","day-state",dayStatus(exact,d));};
+ function showSlots(parent,rows,d,assignment){
+  const g=line(parent,"div","grid");
+  for(const s of rows){
+   const card=line(g,"article","card slot");
+   line(card,"time","time",s.time).dateTime=`2026-12-${d}T${s.time}:00-03:00`;
+   const b=line(card,"div");
+   line(b,"p","tag",s.heat!=null?`${d===11?"Heat":assignment?(assignment.verified?"Heat confirmado":"Heat de referencia"):"Heat programado"} ${s.heat} · ${s.block}`:s.block);
+   line(b,"h3","",s.wod);
+   if(s.venue)line(b,"p","venue",s.venue);
+   if(s.category)line(b,"p","small muted",displayCategory(s.category));
+   const label=[s.cap&&s.cap!=="TBA"?"Cap "+s.cap:"",s.note].filter(Boolean).join(" · ");
+   if(label)line(b,"p","small muted",label);
+   if(assignment?.verified&&assignment.lane&&s.heat!=null)line(b,"p","small picked","Carril "+assignment.lane+" · confirmado "+days[d].split(" ")[0].toLowerCase());
+   for(const label of changeLabels(exact,s))line(b,"p","change",label);
+  }
+ }
+ if(!slots.length){
+  const msg=personQuery&&!exact?"Elige un atleta de la lista para ver solo su itinerario.":personQuery&&(block||venue)?"No hay horarios de este atleta con el bloque o escenario seleccionado.":"No hay coincidencias con estos filtros. Prueba con un apellido, una categoría o el número de heat.";
+  line(out,"p","empty",msg);
+ }
+ for(const d of [11,12,13]){
+  if(day&&Number(day)!==d)continue;
+  const rows=slots.filter(s=>Number(s.day)===d);
+  if(!rows.length)continue;
+  dayTitle(out,d);
+  const assignment=assignmentFor(exact,d);
+  if(assignment&&!assignment.verified)line(out,"p","day-note","Heat y horario por confirmar por la organización.");
+  showSlots(out,rows,d,assignment);
+ }
+}
+render();
+</script>
+</body></html>
