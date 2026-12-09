@@ -199,6 +199,9 @@ def build(root, data_dir, output, baseline_file, write):
     instagram=logistics.get("instagramUrl")
     watch=logistics.get("watchUrl")
     tickets=logistics.get("ticketsUrl")
+    maps=logistics.get("mapsUrl")
+    if maps is not None and maps != 'https://www.google.com/maps/search/?api=1&query=Estadio+Mayor%2C+Mariano+S%C3%A1nchez+Fontecilla+13010%2C+Pe%C3%B1alol%C3%A9n&query_place_id=ChIJVwcAwrrRYpYRb3SHImm2Af4':
+        raise ValueError("Enlace de ubicación inválido.")
     if (watch is not None and watch != "https://www.youtube.com/@wodstockchile654") or (tickets is not None and tickets != "https://www.ecopass.cl/events/evento/19779"):
         raise ValueError("Enlaces oficiales de transmisión o entradas inválidos.")
     if (not isinstance(share_info,list) or any(not isinstance(line,str) or not line.strip() for line in share_info)
@@ -208,7 +211,7 @@ def build(root, data_dir, output, baseline_file, write):
     payload = dict(heats=schedule_doc["heats"],schedule=schedule_doc["schedule"],
                    awards=schedule_doc["awards"],athletes=roster_doc["athletes"],
                    assignments=assignments,canonicalUrl=CANONICAL_URL,
-                   shareInfo=share_info,instagramUrl=instagram,watchUrl=watch,ticketsUrl=tickets)
+                   shareInfo=share_info,instagramUrl=instagram,watchUrl=watch,ticketsUrl=tickets,mapsUrl=maps)
     baseline = previous_data(baseline_file)
     if baseline and (baseline["athletes"] != payload["athletes"] or
                      [s for s in baseline["schedule"] if s["day"] == 11] !=
