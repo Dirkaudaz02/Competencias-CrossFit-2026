@@ -1,6 +1,6 @@
 # Cronograma Wodstock · Summer Heat 2026
 
-La página pública sigue en [Competencias-CrossFit-2026/wodstock/](https://dirkaudaz02.github.io/Competencias-CrossFit-2026/wodstock/). El HTML generado carga sin Internet tras descargarlo. “Compartir mi itinerario” aparece al elegir un atleta y copia el texto; no envía mensajes ni publica una búsqueda. Respeta los filtros activos. Los turnos de sábado y domingo derivados del viernes se muestran como referencia, sin carril.
+La página pública sigue en [Competencias-CrossFit-2026/wodstock/](https://dirkaudaz02.github.io/Competencias-CrossFit-2026/wodstock/). El HTML generado carga sin Internet tras descargarlo. Al elegir un atleta, “Compartir para quienes van a verme” copia el resumen de horarios y enlaces. “Copiar con logística de atleta” añade acreditación, kit y briefings. Ninguna opción envía mensajes ni publica una búsqueda. Respeta los filtros activos. Los turnos de sábado y domingo derivados del viernes se muestran como referencia, sin carril.
 
 ## Archivos
 

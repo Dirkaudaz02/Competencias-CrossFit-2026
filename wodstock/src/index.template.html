@@ -55,6 +55,7 @@ button:hover{background:#5a3220}
 .status-note{padding:13px 21px;margin:13px 0 0;border:1px solid #735033;border-radius:21px;background:#2d1e16;color:#ffe9cc;font-size:.9375rem}.status-note p+p{margin-top:6px}.status-note strong{color:var(--gold)}.day .day-state{display:inline-block;font-size:var(--f13);color:var(--gold);background:#302015;border:1px solid #654325;border-radius:999px;padding:4px 8px;margin-left:8px;vertical-align:middle;font-weight:650}
 .pending-day{margin-top:21px}.day-note{font-size:var(--f13);color:#ffe6c0;margin:-4px 0 13px;padding:8px 13px;background:#2d1e16;border-left:3px solid var(--gold);border-radius:0 8px 8px 0}.pending-box{padding:13px 21px;border:1px solid var(--edge);background:var(--card);border-radius:21px;color:var(--muted)}.pending-box summary{min-height:44px;display:list-item;list-style-position:inside;padding:10px 0;font-weight:750;cursor:pointer;color:var(--gold)}.pending-box .grid{margin:8px 0}.pending-box p{margin:0 0 4px}.pending-box[open]{padding-bottom:21px}.day:not(:first-child){margin-top:21px}
 
+.share .shareSecondary{background:#211915;color:#fff2df}
 .share{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin-top:13px}
 .share button{border-color:#a2613d;background:#4a291a}
 .share button:hover:not(:disabled){background:#63391f}
@@ -144,8 +145,10 @@ function dayStatus(a,d){
 }
 function addShare(parent){
  const section=line(parent,"div","share");
- const button=line(section,"button","","Compartir mi itinerario");
+ const button=line(section,"button","","Compartir para quienes van a verme");
  button.type="button";
+ const athleteButton=line(section,"button","shareSecondary","Copiar con logística de atleta");
+ athleteButton.type="button";
  const status=line(section,"span","small muted");
  status.setAttribute("role","status");
  const fallback=line(section,"label","shareFallback","Selecciona y copia el texto:");
@@ -153,7 +156,7 @@ function addShare(parent){
  const field=line(fallback,"textarea");
  field.readOnly=true;
  field.rows=6;
- return {button,status,fallback,field};
+ return {button,athleteButton,status,fallback,field};
 }
 function httpLink(candidate){
  try{const url=new URL(candidate);return ["https:","http:"].includes(url.protocol)?url.href:"";}
@@ -165,27 +168,37 @@ const watch=httpLink(DATA.watchUrl),tickets=httpLink(DATA.ticketsUrl);
 for(const [id,url] of [["officialInstagram",instagram],["officialWatch",watch],["officialTickets",tickets]]){
  if(url){$(id).href=url;$(id).hidden=false;$("official").hidden=false;}
 }
-function itineraryText(a,slots){
- const text=["Wodstock Summer Heat 2026",a.name+" · "+displayCategory(category(a)), "Estadio Mayor, Peñalolén · Hora de Santiago de Chile"];
+function itineraryText(a,slots,mode="publico"){
+ const athleteMode=mode==="atleta";
+ const text=["🔥 *Wodstock Summer Heat 2026*",a.name+" · "+displayCategory(category(a)), "📍 Estadio Mayor, Peñalolén"];
  for(const d of [11,12,13]){
   const rows=slots.filter(s=>Number(s.day)===d);
   if(!rows.length)continue;
   const assignment=assignmentFor(a,d);
-  text.push("",days[d]+" de diciembre · "+dayStatus(a,d)+(assignment&&!assignment.verified?" (por confirmar por la organización)":""));
+  const dayLabel=assignment?.verified?"Confirmado":"Horario por confirmar";
+  text.push("","📅 *"+days[d]+" · "+dayLabel+"*");
+  if(assignment?.verified)text.push("Heat "+assignment.heat+(assignment.lane?" · Carril "+assignment.lane:""));
+  else if(athleteMode&&assignment)text.push("Heat "+assignment.heat+" de referencia");
   for(const s of rows){
-   let entry=[s.time,s.wod,s.venue,s.block,s.heat!=null?(assignment&&!assignment.verified?"Heat de referencia ":"Heat ")+s.heat:"",assignment?.verified&&assignment.lane?"Carril "+assignment.lane:"",s.note].filter(Boolean).join(" · ");
-   text.push(entry,...changeLabels(a,s));
+   const entry=[s.time,s.wod,s.venue].filter(Boolean).join(" · ");
+   text.push("• "+entry,...changeLabels(a,s));
   }
  }
  const shareInfo=Array.isArray(DATA.shareInfo)?[...new Set(DATA.shareInfo.filter(v=>typeof v==="string").map(v=>v.trim()).filter(Boolean))]:[];
- const url=publicLink();if(url)text.push("","Cronograma: "+url);
- if(tickets)text.push("Entradas: "+tickets);
- if(watch)text.push("Canal oficial de Wodstock (transmisiones): "+watch);
- if(shareInfo.length)text.push("",...shareInfo);
+ const url=publicLink();if(url)text.push("","🔎 *Cronograma:* "+url);
+ if(tickets)text.push("🎟️ *Entradas:* "+tickets);
+ if(watch)text.push("▶️ *Canal oficial:* "+watch);
+ if(athleteMode&&shareInfo.length){
+  const [first,...rest]=shareInfo;
+  text.push("","📋 *"+first+"*",...rest);
+ }else if(!athleteMode){
+  if(instagram)text.push("📸 *Instagram:* "+instagram);
+  text.push("","🚗 No hay estacionamiento para público ni atletas.");
+ }
  return text.join("\n");
 }
-async function shareItinerary(ui,a,slots){
- const content=itineraryText(a,slots);
+async function shareItinerary(ui,a,slots,mode){
+ const content=itineraryText(a,slots,mode);
  if(typeof navigator!=="undefined"&&navigator.clipboard?.writeText){
   try{await navigator.clipboard.writeText(content);ui.fallback.hidden=true;ui.status.textContent="Itinerario copiado. Pégalo donde quieras compartirlo.";return;}
   catch{}
@@ -242,7 +255,9 @@ function render(){
 
  if(shareButton){
   shareButton.button.disabled=!slots.length;
-  shareButton.button.onclick=()=>shareItinerary(shareButton,exact,slots);
+  shareButton.athleteButton.disabled=!slots.length;
+  shareButton.button.onclick=()=>shareItinerary(shareButton,exact,slots,"publico");
+  shareButton.athleteButton.onclick=()=>shareItinerary(shareButton,exact,slots,"atleta");
  }
  const out=$("agenda");out.replaceChildren();
  const dayTitle=(parent,d)=>{const heading=line(parent,"h3","day",days[d]+" de diciembre");line(heading,"span","day-state",dayStatus(exact,d));};
