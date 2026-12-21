@@ -69,6 +69,8 @@ details[open]{box-shadow:inset 4px 0 var(--purple);background:#fafaff}
 .body p:first-child{font-weight:600;color:var(--ink)}
 .buttons{flex-wrap:wrap;gap:9px;margin-top:15px}
 .buttons a,.buttons button,.reset{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-radius:9px;text-decoration:none;background:white;border:1px solid #d4d9e5;color:var(--ink);font-size:13px;font-weight:600}
+.buttons .instagram{max-width:100%;min-height:44px;padding-block:6px}
+.instagram span{min-width:0;overflow-wrap:anywhere}
 .buttons .primary,.reset{background:var(--ink);color:white;border-color:var(--ink)}
 .empty{text-align:center;padding:35px 10px}
 .empty p{margin:0 0 15px}
@@ -293,9 +295,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>
 'use strict';
 const games='https://games.crossfit.com/open';
-const sf='https://www.instagram.com/strongfitgames_latam/';
-const kilo='https://www.instagram.com/teamthrowdown_cl/';
-const ws='https://www.instagram.com/wodstockchile/';
+const instagramURL=handle=>'https://www.instagram.com/'+handle+'/';
+const profiles={
+ 'Kilo Throwdown':'teamthrowdown_cl',
+ 'CrossFit Open':'crossfitgames',
+ 'Strongfit Games':'strongfitgames_latam',
+ 'Open de Strongfit Games':'strongfitgames_latam',
+ 'Wodstock Chile':'wodstockchile',
+ 'Open de Wodstock':'wodstockchile',
+ 'Desafío Vintage IV':'desafiovintage',
+ 'Frente Paine':'frente.paine',
+ 'Haka Summer Fest':'haka.box_villarrica',
+ 'Falcon Hybrid Games':'falcon_cf_box',
+ 'MIDFIT':'midfit.chile',
+ 'Fauna Games':'gimasiofaunavillarrica',
+ 'Hybrid Race Valdivia':'hybrid_race_valdivia',
+ 'Araucanía Hybrid':'araucaniahybrid',
+ 'Hybrid Challenge':'hybridchallengecl',
+ 'HYROX Santiago':'hyroxlat',
+ 'Battle of Rancagua Hybrid':'battleofrancaguahybrid',
+ 'Hybrid Games':'hybr1d_games',
+ 'Santiago Hybrid':'santiagohybrid'
+};
+const sf=instagramURL(profiles['Strongfit Games']);
+const kilo=instagramURL(profiles['Kilo Throwdown']);
+const ws=instagramURL(profiles['Wodstock Chile']);
 const labels={live:'Presencial',reg:'Inscripción',online:'Online',pending:'Provisorio'};
 // Fechas inclusivas. Los registros provisorios solo sirven como referencia.
 const events=[];
@@ -319,6 +343,7 @@ add('2026-11-14','2026-11-15','live','Kilo Throwdown','Speedway Teams · Equipos
 add('2026-12-11','2026-12-13','live','Wodstock Chile','Final Summer Heat · Peñalolén','Final nacional de tres días. Consulta los horarios por categoría.','https://www.ecopass.cl/events/-wodstock-chile--summer-heat-2026/19779',{place:'Estadio Mayor, Peñalolén',heats:'../wodstock/',region:'rm'});
 add('2027-01-07','','reg','CrossFit Open','Inicio de inscripciones','El registro abre el 7 de enero en la web de CrossFit Games.',games,{primary:true});
 add('2027-01-09','','live','Desafío Vintage IV','Máster 35+ · Macul','Competencia individual de una jornada para atletas desde los 35 años.','https://www.facewod.com/competition/307-desafio-vintage-iv',{close:'2027-01-03',source:'https://desafiovintage.cl/',sourceLabel:'Bases y categorías',place:'Centro Gaman Macul, Exequiel Fernández 2689, Macul',primary:true,region:'rm'});
+add('2027-02-04','','reg','Kilo Throwdown','Inscripción · Duplas mixtas','Revisa el Instagram de Kilo para confirmar la apertura, los cupos y el enlace de inscripción de duplas.',kilo,{primary:true,pending:true,reference:'El 4 de febrero se toma como referencia de la inscripción de 2026. La organización aún debe confirmar la fecha de 2027.'});
 add('2027-02-17','2027-03-08','online','CrossFit Open','27.1 · 27.2 · 27.3','Los WODs se anuncian los miércoles a las 17:00. El envío de resultados cierra los lunes a las 22:00, hora de Santiago.',games,{wods:['27.1 · 17 – 22 feb','27.2 · 24 feb – 1 mar','27.3 · 3 – 8 mar'],primary:true});
 add('2027-02-17','2027-03-08','online','Open de Wodstock','Winter Edition · Clasificatorio online','En 2026 coincidió en el calendario con el CrossFit Open. Verifica con Wodstock las pruebas, los estándares y el plazo de entrega antes de enviar tus resultados.',ws,{pending:true,reference:'Se usan las fechas oficiales del CrossFit Open 2027 como referencia. Wodstock aún debe confirmar su calendario.',source:games,sourceLabel:'CrossFit Open 2027',primary:true});
 add('2027-03-30','2027-04-13','online','Open de Strongfit Games','Clasificatorio online · Chile','El Open LATAM de 2026 se agendó del 30 de marzo al 13 de abril. La edición nacional de junio de 2027 tiene fecha anunciada. Falta confirmar su proceso de clasificación.',sf,{pending:true,reference:'Referencia de 2026. El inicio y el cierre de 2027 están por confirmar.',primary:true});
@@ -339,7 +364,7 @@ add('2027-01-23','2027-01-24','live','MIDFIT','Individual y duplas · Talcahuano
 add('2027-01-23','','live','Road to Wodapalooza','Competencia a beneficio · San Ramón','Evento local a beneficio de un trío que compite en Miami. Categorías individuales Básico, Intermedio y Avanzado.','https://www.facewod.com/competition/321-competencia-beneficio-road-to-wodapalooza-2027',{place:'Thruster Box, Carlos Dávila 7961, San Ramón, Santiago',close:'2027-01-10',region:'rm'});
 add('2027-01-30','','live','Battle Curauma','Individual y duplas · Valparaíso','Principiante, Rookie y Scaled individual, además de duplas mixtas Rookie.','https://www.facewod.com/competition/316-battle-curauma',{place:'Vortex Box, Av. Borde Laguna 665, Curauma, Valparaíso',close:'2027-01-23',region:'valparaiso'});
 add('2027-01-30','','live','Fauna Games','Competencia interna · Villarrica','Evento interno. Confirma con el box si puedes participar. Duplas mixtas Rookie e individuales Scaled.',boxURL('6b20148701f718187631ef4f'),{place:'Isabel Riquelme 250, Villarrica',close:'2027-01-15',internal:true,region:'araucania'});
-add('2027-02-05','2027-02-07','live','Strongfit Games','Final de verano · Concón','Final chilena del circuito The South Classic. Algunas categorías permiten inscripción directa, entre ellas Máster +40 y +45. Revisa los requisitos de tu división.',boxURL('6aeb3eabfbaff14af4235e40'),{region:'valparaiso'});
+add('2027-02-05','2027-02-07','live','Strongfit Games','Final de verano · Concón','Final chilena del circuito The South Classic. Algunas categorías permiten inscripción directa, entre ellas Máster +40 y +45. Revisa los requisitos de tu división.',boxURL('6aeb3eabfbaff14af4235e40'),{instagram:'strongfitgames_cl',region:'valparaiso'});
 add('2027-02-05','2027-02-06','live','Hybrid Race Valdivia','Edición de verano · Valdivia','Media carrera y carrera completa en individual o duplas. También hay categorías Elite y cuarteto mixto.',boxURL('6a4fce097ad71d7d3ffdb725'),{sport:'hybrid',place:'Parque Saval 1, Valdivia',close:'2027-01-15',region:'los-rios'});
 add('2027-02-06','','live','South Hybrid Test','Summer Edition · Hualpén','Divisiones Open y Pro. Revisa las combinaciones disponibles para pruebas individuales y en duplas.',boxURL('6b2407b7754f0b6a83421952'),{sport:'hybrid',place:'Arteaga Alemparte 943, Hualpén',close:'2027-01-31',region:'biobio'});
 add('2027-02-20','','live','Araucanía Hybrid','Duplas · Victoria','Carrera con estaciones de fuerza. Duplas Amateur femeninas, masculinas y mixtas, y Open mixtas.','https://www.facewod.com/competition/323-araucania-hybrid',{sport:'hybrid',place:'Estadio Municipal de Victoria, R-561 13, Victoria',close:'2027-02-17',region:'araucania'});
@@ -361,7 +386,7 @@ function platform(e){
 const months='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ');
 const $=s=>document.querySelector(s);
 const short=m=>months[m-1].slice(0,3);
-const paths={live:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',online:'M2 4h20v13H2ZM12 17v4m-5 0h10',reg:'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4',pending:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',down:'m5 9 7 7 7-7',ext:'M8 16 19 5M8 5h11v11'};
+const paths={instagram:'M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 7h.2',live:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',online:'M2 4h20v13H2ZM12 17v4m-5 0h10',reg:'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4',pending:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',down:'m5 9 7 7 7-7',ext:'M8 16 19 5M8 5h11v11'};
 const icon=(name,cl='')=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico '+cl+'"><path d="'+paths[name]+'"/></svg>';
 const link=(url,label,cl='')=>'<a href="'+url+'" class="'+cl+'" target="_blank" rel="noopener noreferrer">'+label+icon('ext')+'</a>';
 const numbers=d=>d.split('-').map(Number);
@@ -381,12 +406,15 @@ function entry(e){
  const map=e.place?link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.place+', Chile'),'Ver mapa'):'';
  const heats=e.heats?link(e.heats,'Ver horarios','primary'):'';
  const referenceLink=e.source?link(e.source,e.sourceLabel):'';
- const caption=provider==='other'?(e.url.includes('instagram.com')?'Organización':'Ver evento'):'Ver en '+providers[provider];
- const source=link(e.url,caption,e.heats?'':'primary');
+ const handle=e.instagram||profiles[e.name];
+ const profile=handle?instagramURL(handle):'';
+ const caption=provider==='other'?(e.url.includes('instagram.com/p/')?'Ver publicación':'Ver evento'):'Ver en '+providers[provider];
+ const source=e.url===profile?'':link(e.url,caption,e.heats?'':'primary');
+ const social=profile?link(profile,icon('instagram')+'<span>Instagram · @'+handle+'</span>',source||heats?'instagram':'instagram primary'):'';
  const close=e.close?'<p><strong>Cierre de inscripciones</strong> · '+full(e.close)+' de '+e.close.slice(0,4)+'</p>':'';
  const badge=view==='primary'?labels[status]:e.internal?'Interna':e.type==='live'&&!e.pending?sports[e.sport]:labels[status];
  const summary='<summary><span class="date">'+dateBox(e)+'</span><div><h2>'+e.name+'</h2><span class="sub">'+e.subtitle+'</span></div><span class="tag '+status+' '+e.sport+'">'+icon(status)+badge+'</span>'+icon('down','arrow')+'</summary>';
- return '<details>'+summary+'<div class="body"><p>'+period+' · '+labels[e.type]+' · '+sports[e.sport]+'</p>'+flags+close+'<p>'+e.info+'</p>'+schedule+address+'<div class="buttons">'+heats+source+referenceLink+map+'</div></div></details>';
+ return '<details>'+summary+'<div class="body"><p>'+period+' · '+labels[e.type]+' · '+sports[e.sport]+'</p>'+flags+close+'<p>'+e.info+'</p>'+schedule+address+'<div class="buttons">'+heats+source+social+referenceLink+map+'</div></div></details>';
 }
 let year,view,sport,filter,providerFilter,region;
 const picker=$('#month'),fmt=$('#format'),prov=$('#provider'),geo=$('#region'),discipline=$('#discipline');
