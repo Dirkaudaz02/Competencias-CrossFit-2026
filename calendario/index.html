@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Calendario CrossFit Chile 2026 y 2027 · TRIX</title>
-<meta name="description" content="Fechas de competencias de CrossFit en Chile. Revisa clasificatorios, finales y sedes de 2026 y 2027.">
+<title>CrossFit, HYROX y carreras híbridas en Chile · TRIX</title>
+<meta name="description" content="Fechas de CrossFit, HYROX y carreras híbridas en Chile. Revisa clasificatorios, finales y sedes de 2026 y 2027.">
 <meta name="theme-color" content="#111528">
 <meta name="apple-mobile-web-app-title" content="TRIX Agenda">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111528'/%3E%3Cpath d='M10 7h5L8 25H3zm8 0h5l-7 18h-5zm8 0h5l-7 18h-5z' fill='%23c0ff4f'/%3E%3C/svg%3E">
@@ -106,6 +106,17 @@ footer{display:block;line-height:1.65}footer a{display:inline-block;padding-top:
 @media(max-width:389px){.wrap{padding-inline:10px}.group button,.month{font-size:11.5px;padding-inline:8px}.art{right:-88px}summary{gap:5px 9px}.meta{font-size:10.5px}}
 @media(max-width:350px){.group button,.month{padding-inline:5px;font-size:11px}.art{right:-109px}h1{font-size:39px}.brand span{letter-spacing:1px}.share{padding-inline:9px}.meta span:last-child{max-width:55%;text-align:right}}
 @media print{.tools,nav,.art,.years,.body,footer a,.arrow{display:none}header,body{background:white;color:black}h1,h1 span{font-size:29px;color:black;display:inline}h1:after{content:"  " attr(data-year)}summary{min-height:0;padding-block:6px;break-inside:avoid}h2{font-size:15px}.date{font-size:22px}.sub{font-size:12px}}
+
+.secondary{display:flex;gap:6px}
+.month{justify-content:space-between;gap:12px;font-size:13px}
+.month:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-right:2px;flex-shrink:0}
+select{font-size:16px}
+.tag.live.hybrid{background:#e3efff;color:#154e91}
+.tag.live.hyrox{background:#242631;color:#e0ff75}
+.group button[aria-pressed=true]{color:var(--lime)}
+@media(max-width:830px){.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}.group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.secondary{display:grid;grid-template-columns:.74fr 1.09fr 1.25fr}.group button{padding:0;font-size:13px}.month{gap:4px;min-width:0;padding:0 11px;font-size:12px}.month span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.month select{min-width:0}}
+@media(max-width:365px){.month{font-size:11px;padding:0 7px}.group button{font-size:12px}}
+@media print{.tools{display:none}}
 </style>
 <!--
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
@@ -226,14 +237,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <use href="#plate" x="207" color="#7359eb"/><use href="#plate" x="169" color="#9f8aff"/><use href="#plate" x="131" color="#c0ff4f"/>
 <g stroke="#111528" stroke-width="3"><path d="M22 118h110a10 16 0 0 1 0 32H22z" fill="#fbfcff"/><path d="M22 140h118v7H22z" fill="#abb1c8" stroke="none"/><ellipse cx="22" cy="134" rx="10" ry="16" fill="#818aa8"/><ellipse cx="22" cy="134" rx="4" ry="8" fill="#111528"/></g>
 </svg>
-<h1>Calendario <span>CrossFit</span></h1>
+<h1>Calendario <span>Chile</span></h1>
 <div class="years" role="group" aria-label="Temporada"><button data-year="2026">2026</button><button data-year="2027">2027</button></div>
 </div></header>
 <main class="wrap">
 <div class="tools">
-<div class="group" role="group" aria-label="Tipo de evento"><button data-filter="all">Todo</button><button data-filter="live">Presencial</button><button data-filter="online">Online</button><button data-filter="reg">Inscripción</button></div>
-<label class="month"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/></svg><span id="monthLabel">Mes</span><select aria-label="Filtrar por mes" id="month"><option value="">Todo el año</option></select><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+<div class="group" role="group" aria-label="Disciplina">
+<button data-sport="all">Todas</button><button data-sport="crossfit">CrossFit</button><button data-sport="hybrid">Híbridas</button><button data-sport="hyrox">HYROX</button>
 </div>
+<div class="secondary">
+<label class="month"><span id="monthLabel">Mes</span><select aria-label="Filtrar por mes" id="month"><option value="">Todo el año</option></select></label>
+<label class="month"><span id="formatLabel">Formato</span><select aria-label="Filtrar por formato" id="format"><option value="all">Todos los formatos</option><option value="live">Presencial</option><option value="online">Online</option><option value="reg">Inscripción</option></select></label>
+<label class="month"><span id="providerLabel">Plataforma</span><select aria-label="Filtrar por plataforma" id="provider"><option value="all">Todas las plataformas</option><option value="boxpodium">BoxPodium</option><option value="facewod">FaceWOD</option><option value="hyrox">HYROX</option><option value="other">Otras fuentes</option></select></label>
+</div></div>
 <div class="meta"><span id="count" aria-live="polite"></span><span id="note"></span></div>
 <section id="list" aria-label="Fechas en orden cronológico"></section>
 <noscript>Activa JavaScript para consultar las fechas.</noscript>
@@ -249,7 +265,7 @@ const labels={live:'Presencial',reg:'Inscripción',online:'Online',pending:'Prov
 // Fechas inclusivas. Los registros provisorios solo sirven como referencia.
 const events=[];
 function add(start,end,type,name,subtitle,info,url,extra={}){
-  events.push({start,end:end||start,type,name,subtitle,info,url,...extra});
+  events.push({start,end:end||start,type,name,subtitle,info,url,sport:"crossfit",...extra});
 }
 const open26='https://games.crossfit.com/article/2026-crossfit-games-season-dates-and-details-division';
 add('2026-01-14','','reg','CrossFit Open','Inicio de inscripciones','Apertura del registro para el Open mundial de CrossFit.',open26);
@@ -267,7 +283,7 @@ add('2026-10-17','','live','Henko Games','Individual y duplas · Buin','Cuarta e
 add('2026-11-14','2026-11-15','live','Kilo Throwdown','Speedway Teams · Equipos de 4','Competencia por equipos de cuatro atletas. Categorías Rookie, Scaled, RX y Elite.',kilo);
 add('2026-12-11','2026-12-13','live','Wodstock Chile','Final Summer Heat · Peñalolén','Final nacional de tres días. Consulta los horarios por categoría.','https://www.ecopass.cl/events/-wodstock-chile--summer-heat-2026/19779',{place:'Estadio Mayor, Peñalolén',heats:'../wodstock/'});
 add('2027-01-07','','reg','CrossFit Open','Inicio de inscripciones','El registro abre el 7 de enero en la web de CrossFit Games.',games);
-add('2027-01-09','','live','Desafío Vintage IV','Máster 35+ · Macul','Competencia individual de una jornada para atletas desde los 35 años.','https://desafiovintage.cl/',{place:'Centro Gaman Macul, Exequiel Fernández 2689, Macul'});
+add('2027-01-09','','live','Desafío Vintage IV','Máster 35+ · Macul','Competencia individual de una jornada para atletas desde los 35 años.','https://www.facewod.com/competition/307-desafio-vintage-iv',{close:'2027-01-03',source:'https://desafiovintage.cl/',sourceLabel:'Bases y categorías',place:'Centro Gaman Macul, Exequiel Fernández 2689, Macul'});
 add('2027-02-17','2027-03-08','online','CrossFit Open','27.1 · 27.2 · 27.3','Los WODs se anuncian los miércoles a las 17:00. El envío de resultados cierra los lunes a las 22:00, hora de Santiago.',games,{wods:['27.1 · 17 – 22 feb','27.2 · 24 feb – 1 mar','27.3 · 3 – 8 mar']});
 add('2027-02-17','2027-03-08','online','Open de Wodstock','Winter Edition · Clasificatorio online','En 2026 coincidió en el calendario con el CrossFit Open. Verifica con Wodstock las pruebas, los estándares y el plazo de entrega antes de enviar tus resultados.',ws,{pending:true,reference:'Se usan las fechas oficiales del CrossFit Open 2027 como referencia. Wodstock aún debe confirmar su calendario.',source:games,sourceLabel:'CrossFit Open 2027'});
 add('2027-03-30','2027-04-13','online','Open de Strongfit Games','Clasificatorio online · Chile','El Open LATAM de 2026 se agendó del 30 de marzo al 13 de abril. La edición nacional de junio de 2027 tiene fecha anunciada. Falta confirmar su proceso de clasificación.',sf,{pending:true,reference:'Referencia de 2026. El inicio y el cierre de 2027 están por confirmar.'});
@@ -276,6 +292,35 @@ add('2027-06-11','2027-06-13','live','Strongfit Games','Edición nacional · Pe�
 add('2027-08-24','2027-09-07','online','Open de Wodstock','Summer Heat · Clasificatorio online','Período estimado para grabar los WODs.',ws,{pending:true});
 add('2027-11-14','2027-11-15','live','Kilo Throwdown','Speedway Teams · Equipos de 4','En 2027 estas fechas caen domingo y lunes.',kilo,{pending:true});
 add('2027-12-11','2027-12-13','live','Wodstock Chile','Final · Summer Heat','En 2027 estas fechas caen de sábado a lunes.',ws,{pending:true});
+// Competencias en Chile. Fichas revisadas el 21 de diciembre de 2026.
+const boxURL=id=>'https://boxpodium.com/es/event/'+id;
+const aysen='Polideportivo 21 de Abril, Puerto Aysén';
+add('2027-01-09','','live','Patagonia CrossFit Challenge','Individual y duplas · Aysén','Mi Primera Competencia y Scaled individual. Duplas Rookie femeninas y masculinas.','https://www.facewod.com/competition/317-patagonia-crossfit-challenge',{place:aysen,close:'2026-12-25'});
+add('2027-01-10','','live','Hybrid Race Patagonia','Individual · Aysén','Se alternan 6 km de carrera con cinco ejercicios funcionales. Categoría Amateur.','https://www.facewod.com/competition/318-hybrid-race-patagonia',{sport:'hybrid',place:aysen,close:'2026-12-25'});
+add('2027-01-10','','live','CrossFit Firefighters','Desafío bomberil · Aysén','Prueba individual. Cada participante debe llevar su propio traje estructural de bombero.','https://www.facewod.com/competition/319-crossfit-firefigthers',{place:aysen,close:'2026-12-25'});
+add('2027-01-16','2027-01-17','live','Haka Summer Fest','Individual y duplas · Villarrica','La Cumbre del Sur. Categorías desde Beginner hasta RX, con divisiones Máster +35 y +40.',boxURL('6ab7f5f3747d72fa58460d74'),{close:'2026-12-15'});
+add('2027-01-17','','live','Falcon Hybrid Games','Duplas · La Serena','Duplas femeninas y masculinas en Open y Pro.','https://www.facewod.com/competition/324-falcon-hybrid-games',{sport:'hybrid',place:'Falcon Box, Av. Balmaceda 4420, La Serena',close:'2027-01-03'});
+add('2027-01-23','2027-01-24','live','MIDFIT','Individual y duplas · Talcahuano','Categorías Beginner, Rookie, Scaled y RX. Hay divisiones Máster +35 y +40.',boxURL('6adab4acc6cb9bd47fb7bcae'),{place:'Blanco Encalada 1142, Talcahuano',close:'2027-01-03'});
+add('2027-01-23','','live','Road to Wodapalooza','Competencia a beneficio · San Ramón','Evento local a beneficio de un trío que compite en Miami. Categorías individuales Básico, Intermedio y Avanzado.','https://www.facewod.com/competition/321-competencia-beneficio-road-to-wodapalooza-2027',{place:'Thruster Box, Carlos Dávila 7961, San Ramón, Santiago',close:'2027-01-10'});
+add('2027-01-30','','live','Battle Curauma','Individual y duplas · Valparaíso','Principiante, Rookie y Scaled individual, además de duplas mixtas Rookie.','https://www.facewod.com/competition/316-battle-curauma',{place:'Vortex Box, Av. Borde Laguna 665, Curauma, Valparaíso',close:'2027-01-23'});
+add('2027-01-30','','live','Fauna Games','Competencia interna · Villarrica','Evento interno. Confirma con el box si puedes participar. Duplas mixtas Rookie e individuales Scaled.',boxURL('6b20148701f718187631ef4f'),{place:'Isabel Riquelme 250, Villarrica',close:'2027-01-15',internal:true});
+add('2027-02-05','2027-02-07','live','Strongfit Games','Final de verano · Concón','Final chilena del circuito The South Classic. Algunas categorías permiten inscripción directa, entre ellas Máster +40 y +45. Revisa los requisitos de tu división.',boxURL('6aeb3eabfbaff14af4235e40'));
+add('2027-02-05','2027-02-06','live','Hybrid Race Valdivia','Edición de verano · Valdivia','Media carrera y carrera completa en individual o duplas. También hay categorías Elite y cuarteto mixto.',boxURL('6a4fce097ad71d7d3ffdb725'),{sport:'hybrid',place:'Parque Saval 1, Valdivia',close:'2027-01-15'});
+add('2027-02-06','','live','South Hybrid Test','Summer Edition · Hualpén','Divisiones Open y Pro. Revisa las combinaciones disponibles para pruebas individuales y en duplas.',boxURL('6b2407b7754f0b6a83421952'),{sport:'hybrid',place:'Arteaga Alemparte 943, Hualpén',close:'2027-01-31'});
+add('2027-02-20','','live','Araucanía Hybrid','Duplas · Victoria','Carrera con estaciones de fuerza. Duplas Amateur femeninas, masculinas y mixtas, y Open mixtas.','https://www.facewod.com/competition/323-araucania-hybrid',{sport:'hybrid',place:'Estadio Municipal de Victoria, R-561 13, Victoria',close:'2027-02-17'});
+add('2027-02-27','2027-02-28','live','Hybrid Challenge','Desafío Fitness · Temuco','Individual y duplas femeninas, masculinas o mixtas. Niveles Amateur y Open.',boxURL('6a7cbe43679ade262ca3cb17'),{sport:'hybrid',place:'Av. Pablo Neruda 1110, Temuco',close:'2027-01-31'});
+add('2027-03-06','2027-03-07','live','HYROX Santiago','Carrera oficial · Santiago','Consulta las entradas, las divisiones y los horarios en la página de HYROX. Coincide con el fin de semana del Open 27.3.','https://hyrox.com/event/hyrox-santiago/',{sport:'hyrox'});
+add('2027-04-10','','live','Battle of Rancagua Hybrid','Individual y duplas · Rancagua','Open y Pro, con duplas femeninas, masculinas y mixtas. El año de cierre publicado en BoxPodium es inconsistente. Confirma el plazo con la organización.',boxURL('6b08dc60329296cec77bc40b'),{sport:'hybrid',place:'Av. República de Chile 36, Rancagua'});
+add('2027-04-17','','live','Hybrid Games','Segunda edición · Concón','Individual y duplas Pro y Amateur. También hay duplas Beginner femeninas y mixtas.',boxURL('6b1cc365df56adb7220b40ff'),{sport:'hybrid',place:'Club Colmito, Concón'});
+add('2027-04-17','','live','Santiago Hybrid','Individual y duplas · Quinta Normal','Segunda edición. Divisiones Beginner, Amateur y Open, con opciones individuales y en duplas.',boxURL('6af7422397236b343711ea98'),{sport:'hybrid',place:'Costanera Sur Poniente 3201, Quinta Normal, Santiago',close:'2027-03-17'});
+events.sort((a,b)=>a.start.localeCompare(b.start));
+
+const sports={crossfit:'CrossFit',hybrid:'Híbrida',hyrox:'HYROX'};
+const providers={boxpodium:'BoxPodium',facewod:'FaceWOD',hyrox:'HYROX',other:'Otras fuentes'};
+function platform(e){
+ const h=new URL(e.url).hostname.replace(/^www[.]/,'');
+ return {'boxpodium.com':'boxpodium','facewod.com':'facewod','hyrox.com':'hyrox'}[h]||'other';
+}
 const months='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ');
 const $=s=>document.querySelector(s);
 const short=m=>months[m-1].slice(0,3);
@@ -290,6 +335,7 @@ function dateBox(e){
 }
 const full=d=>new Intl.DateTimeFormat('es-CL',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
 function entry(e){
+ const provider=platform(e);
  const status=e.pending?'pending':e.type;
  const period=full(e.start)+(e.start===e.end?'':' – '+full(e.end))+' de '+year;
  const flags=e.pending&&year==='2027'?'<p><b>Fecha provisoria.</b> '+(e.reference||'Se repiten los días de 2026 hasta que la organización confirme la edición 2027.')+'</p>':'';
@@ -298,43 +344,74 @@ function entry(e){
  const map=e.place?link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.place+', Chile'),'Ver mapa'):'';
  const heats=e.heats?link(e.heats,'Ver horarios','primary'):'';
  const referenceLink=e.source?link(e.source,e.sourceLabel):'';
- const source=link(e.url,e.url.includes('instagram.com')?'Organización':'Ver evento',e.heats?'':'primary');
- const summary='<summary><span class="date">'+dateBox(e)+'</span><div><h2>'+e.name+'</h2><span class="sub">'+e.subtitle+'</span></div><span class="tag '+status+'">'+icon(status)+labels[status]+'</span>'+icon('down','arrow')+'</summary>';
- return '<details>'+summary+'<div class="body"><p>'+period+' · '+labels[e.type]+'</p>'+flags+'<p>'+e.info+'</p>'+schedule+address+'<div class="buttons">'+heats+source+referenceLink+map+'</div></div></details>';
+ const caption=provider==='other'?(e.url.includes('instagram.com')?'Organización':'Ver evento'):'Ver en '+providers[provider];
+ const source=link(e.url,caption,e.heats?'':'primary');
+ const close=e.close?'<p><strong>Cierre de inscripciones</strong> · '+full(e.close)+' de '+e.close.slice(0,4)+'</p>':'';
+ const badge=e.internal?'Interna':e.type==='live'&&!e.pending?sports[e.sport]:labels[status];
+ const summary='<summary><span class="date">'+dateBox(e)+'</span><div><h2>'+e.name+'</h2><span class="sub">'+e.subtitle+'</span></div><span class="tag '+status+' '+e.sport+'">'+icon(status)+badge+'</span>'+icon('down','arrow')+'</summary>';
+ return '<details>'+summary+'<div class="body"><p>'+period+' · '+labels[e.type]+' · '+sports[e.sport]+'</p>'+flags+close+'<p>'+e.info+'</p>'+schedule+address+'<div class="buttons">'+heats+source+referenceLink+map+'</div></div></details>';
 }
-let year=location.hash==='#2027'?'2027':'2026',filter='all';
+let year='2026',filter='all',sport='all',providerFilter='all';
+const fmt=$('#format'),prov=$('#provider');
+function currentHash(){
+ const params=new URLSearchParams();
+ if(sport!=='all')params.set('disciplina',sport);
+ if(providerFilter!=='all')params.set('plataforma',providerFilter);
+ if(filter!=='all')params.set('formato',filter);
+ if(picker.value)params.set('mes',picker.value);
+ return '#'+year+(params.toString()?'?'+params.toString():'');
+}
+function reflect(){history.replaceState(null,'',currentHash())}
+function restore(){
+ const [y,q]=location.hash.slice(1).split('?');
+ season(y==='2027'?'2027':'2026',false);
+ const params=new URLSearchParams(q);
+ const known=(k,obj)=>Object.keys(obj).includes(params.get(k))?params.get(k):'all';
+ sport=known('disciplina',sports);
+ providerFilter=known('plataforma',providers);
+ filter=known('formato',{live:1,reg:1,online:1});
+ const m=params.get('mes');
+ if(m&&/^(?:[1-9]|1[0-2])$/.test(m))picker.value=m;
+ render();
+}
 const picker=$('#month');
 function render(){
  const items=events.filter(e=>e.start.startsWith(year));
  const month=Number(picker.value);
  const matches=(e,m)=>numbers(e.start)[1]<=m&&numbers(e.end)[1]>=m;
- const visible=items.filter(e=>(filter==='all'||filter===e.type)&&(!month||matches(e,month)));
- document.title='Calendario CrossFit '+year+' · TRIX Chile';
+ const visible=items.filter(e=>(sport==='all'||e.sport===sport)&&(providerFilter==='all'||platform(e)===providerFilter)&&(filter==='all'||filter===e.type)&&(!month||matches(e,month)));
+ document.title=(sport==='all'?'CrossFit, HYROX e híbridas':sport==='hybrid'?'Carreras híbridas':sports[sport])+' '+year+' · TRIX Chile';
  $('h1').dataset.year=year;
  document.querySelectorAll('[data-year]:not(h1)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.year===year));
- document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
+ document.querySelectorAll('[data-sport]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sport===sport));
+ fmt.value=filter;prov.value=providerFilter;
+ $('#formatLabel').textContent=labels[filter]||'Formato';
+ $('#providerLabel').textContent=providers[providerFilter]||'Plataforma';
+ fmt.parentElement.classList.toggle('on',filter!=='all');
+ prov.parentElement.classList.toggle('on',providerFilter!=='all');
  $('#monthLabel').textContent=month?short(month):'Mes';
  $('.month').classList.toggle('on',!!month);
  $('#count').innerHTML='<strong>'+year+'</strong> · '+visible.length+(visible.length===1?' fecha':' fechas');
- $('#note').innerHTML=month||filter!=='all'?'<button class="reset-filter">Limpiar filtros</button>':year==='2027'?'En amarillo · Por confirmar':'Toca una fecha para ver más';
+ $('#note').innerHTML=month||sport!=='all'||providerFilter!=='all'||filter!=='all'?'<button class="reset-filter">Limpiar filtros</button>':year==='2027'?'En amarillo · Por confirmar':'Toca una fecha para ver más';
  $('#list').innerHTML=visible.map(entry).join('')||'<div class="empty"><p>Sin fechas con estos filtros.</p><button class="reset reset-filter">Mostrar todo el año</button></div>';
 }
-function season(y){
+function season(y,draw=true){
+ sport='all';providerFilter='all';
  year=y;filter='all';picker.replaceChildren(new Option('Todo el año',''));
  months.forEach((m,i)=>{if(events.some(e=>e.start.startsWith(y)&&numbers(e.start)[1]<=i+1&&numbers(e.end)[1]>=i+1))picker.add(new Option(m,i+1))});
- picker.value='';render();
+ picker.value='';if(draw)render();
 }
-document.querySelectorAll('button[data-year]').forEach(b=>b.onclick=()=>{season(b.dataset.year);history.replaceState(null,'','#'+year)});
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
-window.onhashchange=()=>season(location.hash==='#2027'?'2027':'2026');
-picker.onchange=render;
-document.addEventListener('click',e=>{if(e.target.closest('.reset-filter'))season(year)});
+document.querySelectorAll('button[data-year]').forEach(b=>b.onclick=()=>{season(b.dataset.year);reflect()});
+document.querySelectorAll('[data-sport]').forEach(b=>b.onclick=()=>{sport=b.dataset.sport;render();reflect()});
+window.onhashchange=restore;
+picker.onchange=fmt.onchange=prov.onchange=()=>{filter=fmt.value;providerFilter=prov.value;render();reflect()};
+document.addEventListener('click',e=>{if(e.target.closest('.reset-filter')){season(year);reflect()}});
 $('#share').onclick=async()=>{
- const url=location.href.split('#')[0]+'#'+year;
+ const url=location.href.split('#')[0]+currentHash();
  if(navigator.share){try{await navigator.share({title:document.title,url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);$('#msg').textContent='Enlace de '+year+' copiado';setTimeout(()=>$('#msg').textContent='',2200)}catch(e){prompt('Copia el enlace de la temporada',url)}
 };
-season(year);
+restore();
 </script>
 </body>
 </html>
